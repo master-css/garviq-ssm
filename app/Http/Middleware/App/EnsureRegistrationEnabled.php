@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Middleware\App;
 
 use App\Models\Invite;
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -17,7 +18,13 @@ class EnsureRegistrationEnabled
             return $next($request);
         }
 
-        // `query` covers the GET form; `input` covers the invite field posted
+        // Allow one-time bootstrap registration on a fresh self-hosted install.
+        // Once the first user exists, registration again requires a valid invite.
+        if (! User::query()->exists()) {
+            return $next($request);
+        }
+
+        // \`query\` covers the GET form; \`input\` covers the invite field posted
         // with the registration form (a hidden input, not a query param).
         $inviteId = $request->query('invite') ?? $request->input('invite') ?? $request->session()->get('pending_invite_id');
 
