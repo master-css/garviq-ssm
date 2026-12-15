@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\\Http\\Controllers\\Auth\\Concerns;
+namespace App\Http\Controllers\Auth\Concerns;
 
-use App\\Models\\Invite;
-use App\\Models\\User;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException;
+use App\Models\Invite;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Carries the invite id across the OAuth round-trip via session, mirroring
