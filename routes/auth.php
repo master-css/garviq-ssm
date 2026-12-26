@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\AcceptInviteController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\GarvIQSsoController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\GitHubController;
@@ -15,6 +16,10 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/invites/{invite}', [AcceptInviteController::class, 'show'])->name('app.invites.show');
+
+// Signed, short-lived GarvIQ host/co-host SSO assertion; consume route is CSRF-exempt
+// because the browser submits a cross-origin form from the authenticated panel.
+Route::post('/sso/consume', [GarvIQSsoController::class, 'consume'])->middleware('throttle:20,1')->name('garviq.sso.consume');
 
 Route::middleware(['guest'])->group(function () {
     Route::middleware('registration.enabled')->group(function () {
