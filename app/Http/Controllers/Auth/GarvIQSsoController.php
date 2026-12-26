@@ -37,8 +37,17 @@ class GarvIQSsoController extends Controller
         abort_unless(filter_var($email, FILTER_VALIDATE_EMAIL) !== false, 401, 'Invalid SSO email.');
         abort_if($name === '', 401, 'Invalid SSO name.');
         abort_unless(Cache::add('garviq-sso:' . $nonce, true, now()->addMinutes(2)), 401, 'SSO token has already been used.');
+        abort_unless(is_numeric($payload['host_id'] ?? null) && (int) $payload['host_id'] > 0, 401, 'Invalid GarvIQ host identity.');
+        if (($payload['role'] ?? null) === 'co-host') {
+            abort_unless(is_numeric($payload['sub_host_id'] ?? null) && (int) $payload['sub_host_id'] > 0, 401, 'Invalid GarvIQ co-host identity.');
+        }
+
         $user = User::query()->whereRaw('LOWER(email) = ?', [$email])->first();
-        if ($user && method_exists($user, 'isBlocked') && $user->isBlocked()) {
+        // Never let an SSO assertion for a host/co-host take over a privileged SMM admin account.
+        if ($user && $user->canAccessAdmin()) {
+            abort(403, 'SMM administrator accounts cannot sign in through GarvIQ SSO.');
+        }
+        if ($user && $user->isBlocked()) {
             abort(403, 'This SMM account is blocked.');
         }
         if (! $user) {
