@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 return [
 
+    'garviq_sso' => [
+        'secret' => env('GARVIQ_SMM_SSO_SECRET', ''),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
