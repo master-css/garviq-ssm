@@ -18,8 +18,6 @@ export const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-border-strong",
         ghost:
           "text-foreground hover:bg-accent hover:text-accent-foreground disabled:text-subtle-foreground disabled:opacity-100",
-        sidebarGhost:
-          "text-sidebar-foreground/65 hover:bg-sidebar-action-hover hover:text-sidebar-foreground disabled:opacity-100",
         link: "text-primary-text underline-offset-4 hover:text-primary-text-hover hover:underline",
       },
       size: {

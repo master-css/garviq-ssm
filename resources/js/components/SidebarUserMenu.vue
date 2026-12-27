@@ -97,7 +97,7 @@ const handleCreateWorkspace = (): void => {
                             :src="user.photo_url"
                             :name="user.name"
                             class="size-8 shrink-0 rounded-lg"
-                            fallback-class="bg-sidebar-accent text-sidebar-foreground text-xs font-medium"
+                            fallback-class="bg-primary-subtle text-primary-text text-xs font-medium"
                         />
                         <span
                             class="grid min-w-0 flex-1 group-data-[collapsible=icon]:hidden"
@@ -108,7 +108,7 @@ const handleCreateWorkspace = (): void => {
                                 {{ user.name }}
                             </span>
                             <span
-                                class="truncate text-xs text-sidebar-foreground/60"
+                                class="truncate text-xs text-muted-foreground"
                             >
                                 {{
                                     currentWorkspace?.name ??
@@ -134,7 +134,7 @@ const handleCreateWorkspace = (): void => {
                     />
                 </DropdownMenuContent>
             </DropdownMenu>
-            <ThemeToggle tone="sidebar" />
+            <ThemeToggle />
             <SidebarCollapseToggle />
         </div>
         <WorkspaceUpgradeDialog v-model:open="workspaceUpgradeDialogOpen" />

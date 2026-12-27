@@ -47,11 +47,11 @@ const hidesBackTooltip = computed((): boolean => {
                 <TooltipTrigger as-child>
                     <Link
                         :href="postsIndex.url()"
-                        class="group/back -mx-2 -my-1.5 flex h-9 items-center gap-2 rounded-lg px-2 text-sidebar-foreground outline-hidden transition-control group-data-[collapsible=icon]:m-0 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring active:translate-y-px"
+                        class="group/back -mx-2 -my-1.5 flex h-9 items-center gap-2 rounded-lg px-2 text-sidebar-foreground outline-hidden transition-control hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring active:translate-y-px group-data-[collapsible=icon]:m-0 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
                         data-testid="admin-back-to-app"
                     >
                         <span
-                            class="flex size-6 items-center justify-center rounded-md text-sidebar-foreground/60 transition-transform duration-150 ease-out group-hover/back:-translate-x-0.5 group-hover/back:text-sidebar-foreground motion-reduce:transition-none"
+                            class="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-transform duration-150 ease-out group-hover/back:-translate-x-0.5 group-hover/back:text-foreground motion-reduce:transition-none"
                         >
                             <IconArrowLeft class="size-4" />
                         </span>
@@ -74,11 +74,7 @@ const hidesBackTooltip = computed((): boolean => {
         <SidebarContent
             class="gap-6 px-3 pt-6 pb-4 group-data-[collapsible=icon]:gap-4 group-data-[collapsible=icon]:px-2.5"
         >
-            <SidebarGroup
-                v-for="group in ADMIN_NAV_GROUPS"
-                :key="group.key"
-                class="p-0"
-            >
+            <SidebarGroup v-for="group in ADMIN_NAV_GROUPS" :key="group.key" class="p-0">
                 <SidebarGroupLabel
                     class="pl-3 group-data-[collapsible=icon]:hidden"
                     >{{ group.label }}</SidebarGroupLabel
@@ -90,13 +86,8 @@ const hidesBackTooltip = computed((): boolean => {
                     >
                         <SidebarMenuButton
                             as-child
-                            class="ps-2 pe-3 font-medium text-sidebar-foreground/70 data-[active=true]:text-sidebar-primary-foreground data-[active=true]:[&>svg]:text-sidebar-primary-foreground"
-                            :is-active="
-                                urlIsActive(item.href, {
-                                    exact: item.exact,
-                                    exclude: item.excludeActive,
-                                })
-                            "
+                            class="ps-2 pe-3 font-medium text-muted-foreground data-[active=true]:text-sidebar-foreground data-[active=true]:[&>svg]:text-sidebar-foreground"
+                            :is-active="urlIsActive(item.href, { exact: item.exact, exclude: item.excludeActive })"
                             :tooltip="item.title"
                         >
                             <Link

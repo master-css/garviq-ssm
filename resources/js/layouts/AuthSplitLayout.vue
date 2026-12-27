@@ -56,12 +56,12 @@ const loopedReviews = [
 <template>
     <div
         :class="[
-            'grid min-h-svh grid-cols-1 bg-background',
+            'grid min-h-svh grid-cols-1 bg-muted',
             panel ? 'lg:grid-cols-2' : '',
         ]"
     >
         <div
-            class="relative flex min-h-svh min-w-0 flex-col items-center bg-[radial-gradient(ellipse_at_top,var(--primary-subtle),transparent_60%)] px-4 pt-16 pb-8 sm:px-8 sm:py-16"
+            class="relative flex min-h-svh min-w-0 flex-col items-center px-4 pt-16 pb-8 sm:px-8 sm:py-16"
         >
             <div class="absolute end-4 top-4 sm:end-6 sm:top-6">
                 <LanguageSelect
@@ -132,10 +132,10 @@ const loopedReviews = [
             class="hidden p-8 ps-0 lg:sticky lg:top-0 lg:block lg:h-svh lg:self-start"
         >
             <div
-                class="relative flex h-full flex-col items-center overflow-hidden rounded-[20px] bg-gradient-to-br from-brand-navy via-brand-800 to-brand-royal px-12 pt-14 text-center ring-1 ring-brand-gold/25 xl:px-16"
+                class="relative flex h-full flex-col items-center overflow-hidden rounded-[20px] bg-primary-subtle px-12 pt-14 text-center xl:px-16"
             >
                 <h2
-                    class="motion-auth-reveal max-w-lg font-heading text-[clamp(30px,3.2vw,48px)] leading-[1.12] font-normal tracking-[-0.03em] text-balance text-brand-ivory"
+                    class="motion-auth-reveal max-w-lg font-heading text-[clamp(30px,3.2vw,48px)] leading-[1.12] font-normal tracking-[-0.03em] text-balance text-foreground"
                 >
                     {{ $t('auth.reviews.heading') }}
                 </h2>

@@ -8,7 +8,9 @@ import { useChangelogDialog } from '@/composables/app/useChangelogDialog';
 const page = usePage();
 const { openEntry } = useChangelogDialog();
 
-const entry = computed(() => page.props.changelog?.latest ?? null);
+const entry = computed(
+    () => page.props.changelog?.latest ?? null,
+);
 
 const openLatestEntry = (): void => {
     if (entry.value) {
@@ -18,22 +20,25 @@ const openLatestEntry = (): void => {
 </script>
 
 <template>
-    <div v-if="entry" class="px-3 pb-3 group-data-[collapsible=icon]:hidden">
+    <div
+        v-if="entry"
+        class="px-3 pb-3 group-data-[collapsible=icon]:hidden"
+    >
         <button
             type="button"
-            class="group/changelog flex w-full flex-col rounded-xl border border-sidebar-border bg-sidebar-accent/50 p-3 text-start transition-[background-color,box-shadow] duration-200 ease-out hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring"
+            class="group/changelog flex w-full flex-col rounded-xl border border-border-strong bg-card p-3 text-start transition-[background-color,box-shadow] duration-200 ease-out hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
             :aria-label="entry.title"
             data-testid="changelog-card"
             @click="openLatestEntry"
         >
             <span
-                class="line-clamp-2 text-[13px] leading-5 font-medium text-sidebar-foreground"
+                class="line-clamp-2 text-[13px] leading-5 font-medium text-foreground"
                 data-testid="changelog-card-title"
             >
                 {{ entry.title }}
             </span>
             <span
-                class="mt-3 block aspect-video overflow-hidden rounded-lg bg-sidebar-accent"
+                class="mt-3 block aspect-video overflow-hidden rounded-lg bg-muted"
             >
                 <img
                     v-if="entry.cover_url"
@@ -50,7 +55,7 @@ const openLatestEntry = (): void => {
             >
                 <span class="overflow-hidden">
                     <span
-                        class="flex items-center gap-1 pt-3 text-xs font-medium text-sidebar-foreground"
+                        class="flex items-center gap-1 pt-3 text-xs font-medium text-foreground"
                     >
                         Read more
                         <IconArrowRight
