@@ -5,7 +5,7 @@ Branch: ai-worker
 
 ## Before deployment
 1. Ensure DNS A/AAAA for smm.garviq.io points to the VPS. Do not change existing email/DNS records.
-2. Build/publish the image with GitHub Actions: Actions → Publish Docker image → Run workflow on ai-worker. Check that it succeeds and publishes ghcr.io/master-css/garviq-ssm:latest.
+2. Build/publish the image with GitHub Actions: Actions → Publish Docker image → Run workflow on ai-worker. Check that it succeeds and publishes ghcr.io/master-css/garviq-ssm:latest. Make the GHCR package public if you want anonymous pulls; otherwise authenticate on the VPS with a GitHub token that has read:packages (keep the token out of chat and source control).
 3. Copy compose.prod.yaml and this repo's .env.production.example to a private deployment directory on the VPS; rename the example to .env and fill every placeholder. Never commit .env.
 4. Set GARVIQ_SMM_SSO_SECRET to the exact same secret already configured for garviq-backend. Do not generate a different one on only one side.
 5. Generate APP_KEY using a one-off image command, then set it in .env. Generate Passport keys once in a one-off container and store both PEM values in .env as single lines with literal \n. Set strong unique DB_PASSWORD and REVERB_APP_SECRET.
