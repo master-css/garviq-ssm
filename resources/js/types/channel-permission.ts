@@ -2,7 +2,7 @@ import type { ContentTypeValue } from '@/types/app/content-type';
 import type { MediaItem } from '@/types/app/media';
 
 /**
- * What TryPost does on a channel that needs the account to have granted a
+ * What GarvIQ does on a channel that needs the account to have granted a
  * scope (`App\Enums\SocialAccount\GatedFeature`).
  */
 export const GatedFeature = {

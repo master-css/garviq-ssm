@@ -142,7 +142,7 @@ test('TikTok metric job collects a publication without a post without assigning 
         ->and($publication->dailySnapshots()->first()->views_count)->toBe(12);
 });
 
-test('TikTok metric job refuses a video id another TryPost post holds', function () {
+test('TikTok metric job refuses a video id another GarvIQ post holds', function () {
     $date = CarbonImmutable::parse('2026-09-23 12:00:00', 'UTC');
     CarbonImmutable::setTestNow($date);
     $account = SocialAccount::factory()->create(['platform' => Platform::TikTok]);
@@ -571,7 +571,7 @@ test('the daily run leaves a fresh post to its first read an hour after publishi
     Bus::assertDispatched(CollectPublicationMetrics::class, fn (CollectPublicationMetrics $job): bool => $job->publicationId === $settled->id);
 })->with([Platform::X, Platform::Instagram]);
 
-test('a post deleted on Instagram is marked deleted and can then be deleted in TryPost', function () {
+test('a post deleted on Instagram is marked deleted and can then be deleted in GarvIQ', function () {
     $account = SocialAccount::factory()->create(['platform' => Platform::InstagramFacebook, 'platform_user_id' => '17841400000000001']);
     $post = Post::factory()->forAccount($account)->published()->create(['platform_post_id' => '17897891718416700']);
     $publication = AnalyticsPublication::factory()->create([
@@ -817,7 +817,7 @@ test('storing an x poll result leaves the publication updated_at alone', functio
         ->and($publication->updated_at->equalTo($updatedAt))->toBeTrue();
 });
 
-test('an x poll published by TryPost keeps its result from the metrics read through a rediscovery', function () {
+test('an x poll published by GarvIQ keeps its result from the metrics read through a rediscovery', function () {
     $date = CarbonImmutable::now('UTC');
     $publication = metricJobPublication(Platform::X, $date->subDay());
     $publication->forceFill(['origin' => PublicationOrigin::TryPost, 'provider_metadata' => null])->save();

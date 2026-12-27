@@ -192,7 +192,7 @@ test('postPayload includes the post lifecycle fields', function () {
 
 test('postPayload matches the published webhook example', function () {
     $instagram = SocialAccount::factory()->instagram()->recycle($this->workspace)->create([
-        'display_name' => 'TryPost',
+        'display_name' => 'GarvIQ',
         'username' => 'trypost',
         'avatar_url' => 'avatars/ig.jpg',
         'access_token' => 'secret-access-token',
@@ -201,7 +201,7 @@ test('postPayload matches the published webhook example', function () {
 
     $post = Post::factory()->forAccount($instagram, ContentType::InstagramFeed)->published()->createQuietly([
         'user_id' => $this->user->id,
-        'content' => '<p>Launch day. TryPost is live.</p>',
+        'content' => '<p>Launch day. GarvIQ is live.</p>',
         'meta' => ['is_ai_generated' => true],
         'created_via' => CreatedVia::Web,
         'media' => [
@@ -278,7 +278,7 @@ test('postPayload matches the published webhook example', function () {
         ->and($payload['user_id'])->toBe($this->user->id)
         ->and($payload['status'])->toBe('published')
         ->and($payload['created_via'])->toBe(CreatedVia::Web->value)
-        ->and($payload['content'])->toBe('<p>Launch day. TryPost is live.</p>')
+        ->and($payload['content'])->toBe('<p>Launch day. GarvIQ is live.</p>')
         ->and($payload['author'])->toEqual([
             'id' => $this->user->id,
             'name' => $this->user->name,
@@ -336,14 +336,14 @@ test('postPayload matches the published webhook example', function () {
         ->and($payload['platform_post_id'])->toBe($post->platform_post_id)
         ->and($payload['platform_url'])->toBe($post->platform_url)
         ->and($payload['error_message'])->toBeNull()
-        ->and($payload['display_name'])->toBe('TryPost')
+        ->and($payload['display_name'])->toBe('GarvIQ')
         ->and($payload['display_username'])->toBe('trypost')
         ->and($payload['display_avatar'])->toBe(Storage::url('avatars/ig.jpg'))
         ->and($payload['meta'])->toEqual(['is_ai_generated' => true])
         ->and($payload['social_account'])->toEqual([
             'id' => $instagram->id,
             'platform' => Platform::Instagram->value,
-            'display_name' => 'TryPost',
+            'display_name' => 'GarvIQ',
             'username' => 'trypost',
             'status' => 'connected',
         ])
@@ -410,7 +410,7 @@ test('postPayload keeps display fields when the social account is gone', functio
         'social_account_id' => null,
         'platform' => Platform::X,
         'content_type' => ContentType::XPost,
-        'platform_name' => 'TryPost',
+        'platform_name' => 'GarvIQ',
         'platform_username' => 'trypost',
         'platform_avatar' => null,
     ]);
@@ -420,7 +420,7 @@ test('postPayload keeps display fields when the social account is gone', functio
     expect($payload['platform'])->toBe(Platform::X->value)
         ->and($payload['social_account_id'])->toBeNull()
         ->and($payload['social_account'])->toBeNull()
-        ->and($payload['display_name'])->toBe('TryPost')
+        ->and($payload['display_name'])->toBe('GarvIQ')
         ->and($payload['display_username'])->toBe('trypost');
 });
 

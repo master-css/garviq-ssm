@@ -15,7 +15,7 @@ class PollRepurposes extends Command
 {
     protected $signature = 'repurpose:poll';
 
-    protected $description = 'Poll due repurpose sources for videos published outside TryPost';
+    protected $description = 'Poll due repurpose sources for videos published outside GarvIQ';
 
     public function handle(): int
     {

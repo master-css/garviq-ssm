@@ -43,8 +43,8 @@ test('the shared email layout keeps the action and the appropriate footer', func
     app()->setLocale($locale->value);
 
     $html = view("mail.{$template}", [
-        'title' => 'TryPost',
-        'previewText' => 'Your TryPost update',
+        'title' => 'GarvIQ',
+        'previewText' => 'Your GarvIQ update',
         'url' => 'https://example.test/email-action',
         'user' => User::factory()->make(['name' => 'Paulo']),
         'workspaceName' => 'Launch Team',

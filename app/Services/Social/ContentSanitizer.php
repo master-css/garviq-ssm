@@ -77,7 +77,7 @@ class ContentSanitizer
 
     /**
      * The composer stores plain text, so a `<` that does not open a tag is
-     * something the person typed (`I <3 TryPost`, `price < 10`). It becomes
+     * something the person typed (`I <3 GarvIQ`, `price < 10`). It becomes
      * `&lt;`, or stripping tags would drop everything after it. Tags, from the
      * former rich editor in older posts or typed, are still removed.
      */

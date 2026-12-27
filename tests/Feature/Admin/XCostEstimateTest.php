@@ -8,7 +8,7 @@ use App\Models\Post;
 use App\Models\SocialAccount;
 use Carbon\CarbonImmutable;
 
-test('counts the posts TryPost created on X per UTC day, with and without a link', function () {
+test('counts the posts GarvIQ created on X per UTC day, with and without a link', function () {
     $day = CarbonImmutable::now('UTC')->startOfDay()->subDay();
     $x = SocialAccount::factory()->create(['platform' => Platform::X]);
 
@@ -45,7 +45,7 @@ test('every live reply of a thread is a post of its own', function () {
         ->toMatchArray(['plain' => 2, 'with_link' => 1]);
 });
 
-test('imported posts and posts that never went out cost nothing to TryPost', function () {
+test('imported posts and posts that never went out cost nothing to GarvIQ', function () {
     $day = CarbonImmutable::now('UTC')->startOfDay();
     $x = SocialAccount::factory()->create(['platform' => Platform::X]);
 

@@ -160,10 +160,10 @@ test('the channel header exports this channel and rows open the post details or 
         ->assertNoJavaScriptErrors();
 });
 
-test('a publication with a TryPost post opens the post details on the insights page', function () {
+test('a publication with a GarvIQ post opens the post details on the insights page', function () {
     $post = Post::factory()->forAccount($this->instagram)->published()->create([
         'user_id' => $this->user->id,
-        'content' => 'Published through TryPost',
+        'content' => 'Published through GarvIQ',
         'published_at' => $this->mostReactions->provider_published_at,
     ]);
     $this->mostReactions->update(['post_id' => $post->id]);
@@ -176,7 +176,7 @@ test('a publication with a TryPost post opens the post details on the insights p
     $page->click("@insights-posts-link-{$this->mostReactions->id}");
     waitFor($page, "@post-details-{$post->id}");
 
-    $page->assertSeeIn("@post-details-text-{$post->id}", 'Published through TryPost')
+    $page->assertSeeIn("@post-details-text-{$post->id}", 'Published through GarvIQ')
         ->assertScript('location.pathname', $path)
         ->assertNoJavaScriptErrors();
 });
@@ -184,7 +184,7 @@ test('a publication with a TryPost post opens the post details on the insights p
 test('the post details opened from insights copy the link of the sent post', function () {
     $post = Post::factory()->forAccount($this->instagram)->published()->create([
         'user_id' => $this->user->id,
-        'content' => 'Published through TryPost',
+        'content' => 'Published through GarvIQ',
         'published_at' => $this->mostReactions->provider_published_at,
     ]);
     $post->forceFill(['platform_url' => 'https://www.instagram.com/p/COPY/'])->save();
@@ -208,7 +208,7 @@ test('the post details opened from insights copy the link of the sent post', fun
 test('the post details opened from insights share the link of the sent post in a new post', function () {
     $post = Post::factory()->forAccount($this->instagram)->published()->create([
         'user_id' => $this->user->id,
-        'content' => 'Published through TryPost',
+        'content' => 'Published through GarvIQ',
         'published_at' => $this->mostReactions->provider_published_at,
     ]);
     $post->forceFill(['platform_url' => 'https://www.instagram.com/p/SHARE/'])->save();
@@ -230,7 +230,7 @@ test('the post details opened from insights share the link of the sent post in a
 test('the post details of a sent post without a link offer no share or copy link', function () {
     $post = Post::factory()->forAccount($this->instagram)->published()->create([
         'user_id' => $this->user->id,
-        'content' => 'Published through TryPost',
+        'content' => 'Published through GarvIQ',
         'published_at' => $this->mostReactions->provider_published_at,
     ]);
     $post->forceFill(['platform_url' => null])->save();

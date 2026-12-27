@@ -189,7 +189,7 @@ class AnalyticsPublication extends Model
     }
 
     /**
-     * The Facebook video or photo this publication carries, which TryPost may
+     * The Facebook video or photo this publication carries, which GarvIQ may
      * have saved as its post's id.
      *
      * @return list<string>

@@ -175,7 +175,7 @@ export const publicationMetricKeys = (
     return typed ?? FEED_METRICS;
 };
 
-/** The headline metrics a post card or post details band shows, in TryPost order. */
+/** The headline metrics a post card or post details band shows, in GarvIQ order. */
 export const compactPublicationMetrics = (detail: {
     publication: { content_type: string; platform: string } | null;
     metrics: Record<string, PublicationMetricFact | undefined>;

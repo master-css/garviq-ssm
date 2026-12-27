@@ -13,7 +13,7 @@ use Illuminate\Support\Collection;
 
 class CountAccountActivity
 {
-    /** Posts written in TryPost only; one account when `$accountId` is given, every account otherwise. */
+    /** Posts written in GarvIQ only; one account when `$accountId` is given, every account otherwise. */
     public static function execute(DateRange $range, ?string $accountId = null): AccountActivity
     {
         $previous = $range->previous();

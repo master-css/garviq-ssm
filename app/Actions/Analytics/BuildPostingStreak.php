@@ -18,9 +18,9 @@ use Illuminate\Support\LazyCollection;
  * Weeks in a row a workspace posted, for the streak badge in the sidebar.
  *
  * A week counts once anything went out in it: every publication Insights reads
- * (published through TryPost or directly on the network), plus what TryPost
+ * (published through GarvIQ or directly on the network), plus what GarvIQ
  * published on the networks Insights does not read (LinkedIn, Google Business,
- * Telegram, Discord). Each TryPost post on an Insights network is also one of its
+ * Telegram, Discord). Each GarvIQ post on an Insights network is also one of its
  * publications, so it is read once.
  */
 final class BuildPostingStreak

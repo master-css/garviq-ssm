@@ -2,7 +2,7 @@ import type { Component } from 'vue';
 
 import type { BrandLogo } from '@/types/brand-logo';
 
-/** The MCP apps TryPost shows connect steps for; `other` is any other MCP-capable app. */
+/** The MCP apps GarvIQ shows connect steps for; `other` is any other MCP-capable app. */
 export type McpClientId = 'claude' | 'chatgpt' | 'other';
 
 export interface McpClient {

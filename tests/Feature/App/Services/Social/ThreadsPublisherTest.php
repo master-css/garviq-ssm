@@ -1268,7 +1268,7 @@ function threadsImage(string $id): array
 }
 
 /**
- * An account connected before TryPost asked for `threads_manage_replies`.
+ * An account connected before GarvIQ asked for `threads_manage_replies`.
  */
 function connectedBeforeRepliesPermission(SocialAccount $account): void
 {

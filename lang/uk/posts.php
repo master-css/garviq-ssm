@@ -89,8 +89,8 @@ return [
             'edit_in_canva' => 'Редагувати :name у Canva',
             'errors' => [
                 'import_failed' => 'Не вдалося імпортувати файл. Спробуйте ще раз.',
-                'popup_blocked' => 'Браузер заблокував вікно. Дозвольте спливні вікна для TryPost і спробуйте знову.',
-                'scope_not_granted' => 'TryPost потрібен доступ до вибраного файлу. Спробуйте знову й дозвольте доступ.',
+                'popup_blocked' => 'Браузер заблокував вікно. Дозвольте спливні вікна для GarvIQ і спробуйте знову.',
+                'scope_not_granted' => 'GarvIQ потрібен доступ до вибраного файлу. Спробуйте знову й дозвольте доступ.',
                 'session_expired' => 'Сеанс завершився. Відкрийте джерело знову.',
                 'video_not_ready' => 'Google Photos ще обробляє це відео. Спробуйте ще раз за кілька хвилин.',
                 'google_connect_failed' => 'Не вдалося підключитися до Google. Спробуйте ще раз.',
@@ -417,7 +417,7 @@ return [
                 'play' => 'Слухати',
                 'pause' => 'Пауза',
                 'remove' => 'Прибрати музику',
-                'part_hint' => 'Instagram не дозволяє TryPost вибрати, який фрагмент треку звучить.',
+                'part_hint' => 'Instagram не дозволяє GarvIQ вибрати, який фрагмент треку звучить.',
                 'volume' => 'Гучність',
                 'video_volume' => 'Відео',
                 'audio_volume' => 'Музика',
@@ -1101,7 +1101,7 @@ return [
         'instagram_comment_warning' => [
             'badge' => 'Увага',
             'title' => 'Перший коментар не додано',
-            'description' => 'Instagram не повернув ID цієї публікації, тому TryPost не зміг додати перший коментар. Додайте його в Instagram.',
+            'description' => 'Instagram не повернув ID цієї публікації, тому GarvIQ не зміг додати перший коментар. Додайте його в Instagram.',
         ],
         'facebook_cover_warning' => [
             'badge' => 'Увага',
@@ -1183,7 +1183,7 @@ return [
         ],
         'created_by' => 'Створено: :name :when',
         'welcome' => [
-            'title' => 'Вітаємо в TryPost 👋',
+            'title' => 'Вітаємо в GarvIQ 👋',
             'description' => 'Підключіть канал, щоб почати планувати й публікувати дописи.',
             'invite' => 'Запросити команду',
             'connect_more' => 'Підключити ще канали',

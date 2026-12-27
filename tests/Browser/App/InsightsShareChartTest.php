@@ -71,7 +71,7 @@ beforeEach(function () {
     Http::fake(['*' => Http::response('', Response::HTTP_NOT_FOUND)]);
 });
 
-test('the followers chart opens a share card in a TryPost tint that turns into a post with the image', function () {
+test('the followers chart opens a share card in a GarvIQ tint that turns into a post with the image', function () {
     [$user] = insightsShareBrowserUser();
     $this->actingAs($user);
 

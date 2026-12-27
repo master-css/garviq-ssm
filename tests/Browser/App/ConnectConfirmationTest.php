@@ -317,7 +317,7 @@ test('on a phone the cards fill the width and the footer stays in view', functio
     $page->assertNoJavaScriptErrors();
 });
 
-test('the bluesky and mastodon steps use the same page with the TryPost mark next to the network logo', function (string $route, string $platform, string $title, string $hint) {
+test('the bluesky and mastodon steps use the same page with the GarvIQ mark next to the network logo', function (string $route, string $platform, string $title, string $hint) {
     $this->actingAs(connectConfirmAdmin());
 
     $page = visit(route($route))->resize(1280, 900);

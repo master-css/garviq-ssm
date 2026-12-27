@@ -37,7 +37,7 @@ beforeEach(function () {
     Queue::fake();
 });
 
-test('external discovery followed by TryPost sync converges on one TryPost publication', function () {
+test('external discovery followed by GarvIQ sync converges on one GarvIQ publication', function () {
     [$account, $post] = publicationFixture('remote-1');
     $upsert = app(UpsertAnalyticsPublication::class);
 
@@ -50,7 +50,7 @@ test('external discovery followed by TryPost sync converges on one TryPost publi
         ->and($publication->provider_published_at?->toISOString())->toBe('2026-09-20T12:00:00.000000Z');
 });
 
-test('TryPost sync followed by external discovery preserves TryPost ownership', function () {
+test('GarvIQ sync followed by external discovery preserves GarvIQ ownership', function () {
     [$account, $post] = publicationFixture('remote-1');
 
     app(SyncTryPostPublication::class)->handle($post);
@@ -75,7 +75,7 @@ test('duplicate provider pages are idempotent', function () {
     expect(AnalyticsPublication::count())->toBe(1);
 });
 
-test('TikTok public video id merges a provisional TryPost post with earlier discovery and snapshots', function () {
+test('TikTok public video id merges a provisional GarvIQ post with earlier discovery and snapshots', function () {
     $account = SocialAccount::factory()->create(['platform' => Platform::TikTok]);
     $post = Post::factory()->forAccount($account, ContentType::TikTokVideo)->published()->create([
         'platform_post_id' => 'v_pub_provisional',
@@ -120,7 +120,7 @@ test('TikTok public video id merges a provisional TryPost post with earlier disc
     expect(AnalyticsPublication::query()->count())->toBe(1);
 });
 
-test('TikTok public video id replaces a post imported from that video with the TryPost post', function () {
+test('TikTok public video id replaces a post imported from that video with the GarvIQ post', function () {
     Event::fake([PostDeleted::class]);
     $account = SocialAccount::factory()->create(['platform' => Platform::TikTok]);
     $post = Post::factory()->forAccount($account, ContentType::TikTokVideo)->published()->create([
@@ -178,7 +178,7 @@ test('reconciling a remote id keeps the reply poll results the metrics read stor
         ->and($provisional->fresh()->provider_metadata)->toEqual(['poll' => $poll, 'thread_polls' => $threadPolls]);
 });
 
-test('TikTok public id owned by another TryPost post is still refused', function () {
+test('TikTok public id owned by another GarvIQ post is still refused', function () {
     $account = SocialAccount::factory()->create(['platform' => Platform::TikTok]);
     $targets = collect(['v_pub_provisional', '123456789'])->map(fn (string $remoteId): Post => Post::factory()->forAccount($account, ContentType::TikTokVideo)->published()->create([
         'platform_post_id' => $remoteId,
@@ -234,7 +234,7 @@ test('the same provider post id remains separate by account and workspace', func
         ->and(AnalyticsPublication::query()->where('workspace_id', $workspace->id)->count())->toBe(2);
 });
 
-test('queued TryPost sync survives social account deletion after dispatch', function () {
+test('queued GarvIQ sync survives social account deletion after dispatch', function () {
     [$account, $post] = publicationFixture();
     $post->forceFill(['publish_status' => Status::Pending])->save();
     $queuedJob = null;
@@ -266,7 +266,7 @@ function publicationFixture(?string $providerPostId = null): array
 {
     $account = SocialAccount::factory()->x()->create();
     $post = Post::factory()->forAccount($account)->published()->create([
-        'content' => '<p>TryPost copy</p>',
+        'content' => '<p>GarvIQ copy</p>',
         'platform_post_id' => $providerPostId ?? 'remote-1',
         'platform_url' => 'https://x.com/example/status/remote-1',
         'published_at' => CarbonImmutable::parse('2026-09-20 12:00:00', 'UTC'),
@@ -291,14 +291,14 @@ function discoveredPublication(
     );
 }
 
-test('a less-than sign typed in a TryPost post stays in its analytics excerpt', function () {
+test('a less-than sign typed in a GarvIQ post stays in its analytics excerpt', function () {
     [, $post] = publicationFixture('remote-lt');
-    $post->update(['content' => 'I <3 TryPost and price < 10']);
+    $post->update(['content' => 'I <3 GarvIQ and price < 10']);
 
-    expect(app(SyncTryPostPublication::class)->handle($post->fresh())->excerpt)->toBe('I <3 TryPost and price < 10');
+    expect(app(SyncTryPostPublication::class)->handle($post->fresh())->excerpt)->toBe('I <3 GarvIQ and price < 10');
 });
 
-test('a network that does not report the type keeps the type TryPost published', function (Platform $platform, ContentType $contentType, PublicationContentType $expected) {
+test('a network that does not report the type keeps the type GarvIQ published', function (Platform $platform, ContentType $contentType, PublicationContentType $expected) {
     $account = SocialAccount::factory()->create(['platform' => $platform]);
     $post = Post::factory()->forAccount($account, $contentType)->published()->create(['platform_post_id' => 'remote-1']);
     app(SyncTryPostPublication::class)->handle($post);
@@ -332,7 +332,7 @@ test('a network that does not report the type stores its default on a new public
     expect(AnalyticsPublication::sole()->content_type)->toBe(PublicationContentType::Video);
 });
 
-test('a network that reports the type still corrects the type TryPost published', function () {
+test('a network that reports the type still corrects the type GarvIQ published', function () {
     $account = SocialAccount::factory()->create(['platform' => Platform::Instagram]);
     $post = Post::factory()->forAccount($account, ContentType::InstagramFeed)->published()->create([
         'platform_post_id' => 'remote-1',

@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * Waits until YouTube has processed a video TryPost published, then hands its
+ * Waits until YouTube has processed a video GarvIQ published, then hands its
  * cover to `ApplyYouTubeCover`: YouTube applies a Short's thumbnail only once
  * the video is processed. The video is already live: a video YouTube could not
  * process leaves a warning on the post, never a failure.

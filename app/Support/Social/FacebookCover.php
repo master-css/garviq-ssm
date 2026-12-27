@@ -29,7 +29,7 @@ final class FacebookCover
     public const string FAILURE = 'facebook_cover_failure';
 
     /**
-     * A Facebook Reel TryPost published with a cover image, waiting for its
+     * A Facebook Reel GarvIQ published with a cover image, waiting for its
      * cover. An install that turned the Reel cover off (its scopes left out)
      * sets none and warns about none, even for a cover saved before.
      */

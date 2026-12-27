@@ -368,7 +368,7 @@ test('Meta publication metrics classify missing permission on HTTP 400', functio
         ->toThrow(fn (AnalyticsCollectionException $exception): Expectation => expect($exception->category)->toBe('permission'));
 });
 
-test('TikTok resolves a TryPost publish id before collecting the public video', function () {
+test('TikTok resolves a GarvIQ publish id before collecting the public video', function () {
     $account = SocialAccount::factory()->create(['platform' => Platform::TikTok]);
     $post = Post::factory()->forAccount($account, ContentType::TikTokVideo)->published()->create([
         'platform_post_id' => 'v_pub_abc',

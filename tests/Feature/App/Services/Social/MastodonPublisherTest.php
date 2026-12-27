@@ -667,7 +667,7 @@ test('mastodon refuses a post whose content and content warning exceed the limit
 
 test('mastodon publisher sends plain text for a post and a reply that still hold editor html', function () {
     $this->post->update([
-        'content' => '<p>Teste TryPost <strong>negrito</strong> e <em>itálico</em></p><p>Segunda linha #teste https://example.com</p>',
+        'content' => '<p>Teste GarvIQ <strong>negrito</strong> e <em>itálico</em></p><p>Segunda linha #teste https://example.com</p>',
         'meta' => ['thread_replies' => ['<p>Reply <strong>two</strong></p>', ['text' => '<p>Reply <em>three</em></p>', 'media' => []]]],
     ]);
     $instance = data_get($this->socialAccount->meta, 'instance');
@@ -678,7 +678,7 @@ test('mastodon publisher sends plain text for a post and a reply that still hold
 
     $this->publisher->publish($this->post->fresh());
 
-    Http::assertSent(fn ($request): bool => $request['status'] === "Teste TryPost negrito e itálico\nSegunda linha #teste https://example.com");
+    Http::assertSent(fn ($request): bool => $request['status'] === "Teste GarvIQ negrito e itálico\nSegunda linha #teste https://example.com");
     Http::assertSent(fn ($request): bool => $request['status'] === 'Reply two' && $request['in_reply_to_id'] === '1');
     Http::assertSent(fn ($request): bool => $request['status'] === 'Reply three' && $request['in_reply_to_id'] === '2');
 });

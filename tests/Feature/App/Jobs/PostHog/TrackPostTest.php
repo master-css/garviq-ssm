@@ -92,5 +92,5 @@ test('handle tracks nothing for an imported network post or a post without an au
 })->with([
     'imported without an author' => fn () => [],
     'imported with an author' => fn () => ['user_id' => $this->user->id],
-    'TryPost post without an author' => fn () => ['origin' => Origin::TryPost, 'user_id' => null],
+    'GarvIQ post without an author' => fn () => ['origin' => Origin::TryPost, 'user_id' => null],
 ]);

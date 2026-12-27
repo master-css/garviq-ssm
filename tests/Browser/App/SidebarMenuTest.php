@@ -244,7 +244,7 @@ test('workspaces without a logo use the brand colors in the workspace menu', fun
     $page->assertNoJavaScriptErrors();
 });
 
-test('the main sidebar navigation is ordered and the logo is the vector mark with the wordmark', function () {
+test('the main sidebar navigation is ordered and the logo is the GarvIQ image', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create([
         'user_id' => $user->id,
@@ -271,20 +271,18 @@ test('the main sidebar navigation is ordered and the logo is the vector mark wit
         (() => {
             const logo = document.querySelector('[data-testid="sidebar-logo"]');
             const visible = Array.from(logo.querySelectorAll('[data-testid="app-logo"]')).filter((element) => element.getBoundingClientRect().width > 0);
+            const images = Array.from(visible[0]?.querySelectorAll('img') ?? []).filter((image) => image.getBoundingClientRect().width > 0);
             return {
-                images: logo.querySelectorAll('img').length,
                 visible: visible.length,
-                text: visible[0]?.textContent.trim(),
                 mark: visible[0]?.querySelector('svg') !== null,
+                sources: images.map((image) => new URL(image.src).pathname),
             };
         })()
     JS))->toMatchArray([
-        'images' => 0,
         'visible' => 1,
-        'text' => 'trypost.it',
-        'mark' => true,
-    ])
-        ->and($page->script("getComputedStyle(document.querySelector('[data-testid=\"sidebar-logo\"] [data-testid=\"app-logo\"]')).fontFamily"))->toContain('Roboto Slab');
+        'mark' => false,
+        'sources' => ['/images/logo.svg'],
+    ]);
 
     $page->assertNoJavaScriptErrors();
 });

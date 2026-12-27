@@ -41,7 +41,7 @@ class InstagramAudio
     }
 
     /**
-     * An audio asset as TryPost returns it. Original sounds carry the creator
+     * An audio asset as GarvIQ returns it. Original sounds carry the creator
      * instead of an artist and their profile picture instead of a cover.
      *
      * @return array{id: string, type: string|null, title: string, artist: string|null, cover_url: string|null, duration_ms: int|null, preview_url: string|null}

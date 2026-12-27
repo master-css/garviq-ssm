@@ -28,6 +28,8 @@ class Media extends Model
 
     public const string COLLECTION_UPLOADS = 'uploads';
 
+    private const int URL_LIFETIME_HOURS = 24;
+
     /**
      * The old workspace library's collection. Read only by `media:adopt-library`
      * and the audit, which must still find those rows on installs that deploy later.
@@ -164,8 +166,22 @@ class Media extends Model
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: fn () => Storage::url($this->path),
+            get: fn (): string => $this->mediaUrl(),
         );
+    }
+
+    private function mediaUrl(): string
+    {
+        $disk = (string) config('filesystems.default');
+        $isPrivateLocalDisk = config("filesystems.disks.{$disk}.driver") === 'local'
+            && config("filesystems.disks.{$disk}.serve") === true
+            && config("filesystems.disks.{$disk}.visibility", 'private') !== 'public';
+
+        if ($isPrivateLocalDisk) {
+            return Storage::temporaryUrl($this->path, now()->addHours(self::URL_LIFETIME_HOURS));
+        }
+
+        return Storage::url($this->path);
     }
 
     public function isVideo(): bool

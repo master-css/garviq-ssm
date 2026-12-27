@@ -420,7 +420,7 @@ class Post extends Model
     }
 
     /**
-     * Posts TryPost published to TikTok.
+     * Posts GarvIQ published to TikTok.
      */
     public function scopePublishedToTikTok(Builder $query): Builder
     {
@@ -667,7 +667,7 @@ class Post extends Model
     }
 
     /**
-     * A TikTok post TryPost published to everyone that still carries the
+     * A TikTok post GarvIQ published to everyone that still carries the
      * Content Posting `publish_id`: TikTok reports the video id only after
      * moderation, and only for a post public to everyone.
      */

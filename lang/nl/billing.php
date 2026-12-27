@@ -50,10 +50,10 @@ return [
             'calendar_tooltip' => 'Zie al je geplande en gepubliceerde posts op één plek, per maand of per week.',
             'ai' => 'AI-schrijfassistent',
             'ai_tooltip' => 'Schrijf en herschrijf je posts met AI en pas de toon aan, in jouw taal.',
-            'mcp' => 'Gebruik TryPost vanuit Claude of ChatGPT',
+            'mcp' => 'Gebruik GarvIQ vanuit Claude of ChatGPT',
             'mcp_tooltip' => 'Koppel Claude, ChatGPT of een andere AI. Laat hem posts maken en plannen, je wachtrij vullen, ideeën ordenen en je groei tonen.',
             'repurpose' => 'Automatisch video\'s herposten',
-            'repurpose_tooltip' => 'Een video op Instagram geplaatst? TryPost plaatst hem automatisch opnieuw op TikTok, YouTube, Facebook en je andere netwerken.',
+            'repurpose_tooltip' => 'Een video op Instagram geplaatst? GarvIQ plaatst hem automatisch opnieuw op TikTok, YouTube, Facebook en je andere netwerken.',
             'analytics' => 'Geavanceerde statistieken',
             'analytics_tooltip' => 'Zie al je netwerken samen, zoals je totale volgers, of filter per netwerk en per post. Weergaven, bereik, likes, reacties en meer, zodat je weet wat werkt.',
             'team' => 'Onbeperkt teamleden',
@@ -125,7 +125,7 @@ return [
     'wallet' => [
         'subscription_required' => 'Je hebt nog geen abonnement. Om tegoed toe te voegen, neem je eerst een abonnement.',
         'subscribe' => 'Nu abonneren',
-        'checkout_item' => 'TryPost-tegoed: US$ :amount',
+        'checkout_item' => 'GarvIQ-tegoed: US$ :amount',
         'balance' => [
             'title' => 'Huidig tegoed',
             'description' => 'Betaalt je posts en insights op X.',

@@ -52,7 +52,7 @@ class PostStatusRules
 
     /**
      * A published post the network deleted has nothing left to protect, so it may
-     * be removed from TryPost too.
+     * be removed from GarvIQ too.
      */
     public static function blocksDeletion(Post $post): bool
     {

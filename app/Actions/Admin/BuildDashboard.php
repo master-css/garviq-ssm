@@ -110,7 +110,7 @@ class BuildDashboard
     }
 
     /**
-     * A network alarms on the failures TryPost or the network caused, never on
+     * A network alarms on the failures GarvIQ or the network caused, never on
      * the ones the user has to fix (media, content, permissions).
      *
      * @param  Collection<int, array<string, mixed>>  $networks

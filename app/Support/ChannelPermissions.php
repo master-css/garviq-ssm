@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * The one map of what each network needs the account to have granted before
- * TryPost can do something on a channel (`GatedFeature`): each network's
+ * GarvIQ can do something on a channel (`GatedFeature`): each network's
  * `permissions` setting, `trypost.platforms.<network>.permissions.<feature>`,
  * with `scopes` (a scope or a list of alternatives per requirement)
  * and optionally its own `message` and
@@ -120,7 +120,7 @@ class ChannelPermissions
             ->all();
     }
 
-    /** Whether TryPost may use the feature on the channel: it is on and the grant holds its scopes. */
+    /** Whether GarvIQ may use the feature on the channel: it is on and the grant holds its scopes. */
     public static function permits(SocialAccount $account, GatedFeature $feature): bool
     {
         return self::enabled($account->platform, $feature) && ! self::lacks($account, $feature);
