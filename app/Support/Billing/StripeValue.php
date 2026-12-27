@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 final class StripeValue
 {
     /**
-     * Stripe sends amounts in cents; TryPost charges in BRL, USD and EUR only,
+     * Stripe sends amounts in cents; GarvIQ charges in BRL, USD and EUR only,
      * all with two decimals.
      */
     public static function amount(mixed $cents): ?float

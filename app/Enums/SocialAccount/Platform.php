@@ -41,7 +41,7 @@ enum Platform: string
         };
     }
 
-    /** Whether the network lays published posts out as a profile grid TryPost can approximate. */
+    /** Whether the network lays published posts out as a profile grid GarvIQ can approximate. */
     public function hasProfileGrid(): bool
     {
         return $this->network() === self::Instagram->network();

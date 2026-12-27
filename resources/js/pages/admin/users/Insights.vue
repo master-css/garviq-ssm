@@ -12,7 +12,11 @@ import date from '@/date';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { index as insightsIndex } from '@/routes/admin/users/insights';
 import type { AdminRangeProps } from '@/types/admin/shared';
-import type { AdminChurnRisk, AdminTopAccount, AdminUsageOverview } from '@/types/admin/userInsights';
+import type {
+    AdminChurnRisk,
+    AdminTopAccount,
+    AdminUsageOverview,
+} from '@/types/admin/userInsights';
 
 type UserInsightsTab = 'overview' | 'top' | 'churn';
 
@@ -24,27 +28,38 @@ const TAB_LABELS: Record<UserInsightsTab, string> = {
     churn: 'Churn risk',
 };
 
-const props = defineProps<AdminRangeProps & {
-    tab: string;
-    overview: AdminUsageOverview;
-    top?: AdminTopAccount[];
-    churn?: AdminChurnRisk;
-}>();
+const props = defineProps<
+    AdminRangeProps & {
+        tab: string;
+        overview: AdminUsageOverview;
+        top?: AdminTopAccount[];
+        churn?: AdminChurnRisk;
+    }
+>();
 
-const rangeLabel = computed((): string => date.formatDayMonthYearRange(props.range));
+const rangeLabel = computed((): string =>
+    date.formatDayMonthYearRange(props.range),
+);
 
-const overviewSubtitle = computed((): string => `${rangeLabel.value} · against the period before`);
+const overviewSubtitle = computed(
+    (): string => `${rangeLabel.value} · against the period before`,
+);
 
 /** Churn risk always reads the last 30 days, so it has no period to pick. */
 const showsRange = (openTab: UserInsightsTab): boolean => openTab !== 'churn';
 
-const keptQuery = (openTab: UserInsightsTab): Record<string, string> => ({ tab: openTab });
+const keptQuery = (openTab: UserInsightsTab): Record<string, string> => ({
+    tab: openTab,
+});
 </script>
 
 <template>
     <Head title="People insights" />
 
-    <AdminLayout title="Insights" description="How the accounts use TryPost, and which may leave.">
+    <AdminLayout
+        title="Insights"
+        description="How the accounts use GarvIQ, and which may leave."
+    >
         <PageTabs
             :model-value="tab"
             :tabs="TABS"
@@ -69,7 +84,10 @@ const keptQuery = (openTab: UserInsightsTab): Record<string, string> => ({ tab: 
                 </div>
 
                 <TabsContent value="overview">
-                    <UsageOverviewTab :overview="overview" :subtitle="overviewSubtitle" />
+                    <UsageOverviewTab
+                        :overview="overview"
+                        :subtitle="overviewSubtitle"
+                    />
                 </TabsContent>
 
                 <TabsContent value="top">

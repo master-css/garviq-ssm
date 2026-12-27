@@ -35,5 +35,5 @@ test('a self-hosted install never offers the admin in the app menu', function (b
     expect(AuthUserResource::make($this->admin)['can_access_admin'])->toBe(! $selfHosted);
 })->with([
     'self-hosted' => [true],
-    'TryPost Cloud' => [false],
+    'GarvIQ Cloud' => [false],
 ]);

@@ -105,7 +105,7 @@ test('a video held by another post is logged once a day, records the check and l
     resolveTikTokVideoId($post);
 
     Log::shouldHaveReceived('warning')
-        ->with('TikTok reported a video another TryPost post holds; not assigned.', Mockery::type('array'))
+        ->with('TikTok reported a video another GarvIQ post holds; not assigned.', Mockery::type('array'))
         ->once();
 
     expect($post->fresh())

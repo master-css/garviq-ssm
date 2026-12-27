@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 use Inertia\Testing\AssertableInertia;
 
-test('the published tab lists what TryPost published, the latest first, never failed, unfinished or imported posts', function () {
+test('the published tab lists what GarvIQ published, the latest first, never failed, unfinished or imported posts', function () {
     $owner = workspaceOwner(['name' => 'Owner'], ['name' => 'Acme']);
     $channel = SocialAccount::factory()->create(['workspace_id' => $owner->current_workspace_id, 'platform' => Platform::X]);
     $older = channelPostAt($channel, now()->subHours(2), 'published', ['user_id' => $owner->id, 'content' => '<p>Launch day</p>']);

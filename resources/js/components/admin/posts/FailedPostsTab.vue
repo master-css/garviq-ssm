@@ -23,7 +23,11 @@ import { createdViaLabel, postCreatedVia } from '@/lib/admin/publishing';
 import { blank, filled, transform } from '@/lib/helpers';
 import { MISSING_VALUE } from '@/lib/utils';
 import { store as retryStore } from '@/routes/admin/posts/retry';
-import type { AdminFailedPost, ErrorCategory, RetryCheck } from '@/types/admin/posts';
+import type {
+    AdminFailedPost,
+    ErrorCategory,
+    RetryCheck,
+} from '@/types/admin/posts';
 import type { AdminDetailRow, ScrollPage } from '@/types/admin/shared';
 import type { PlatformValue } from '@/types/platform';
 import { isConnectionLost } from '@/types/social-account-status';
@@ -36,7 +40,8 @@ const props = defineProps<{
 const isChannelGone = (post: AdminFailedPost): boolean =>
     blank(post.channel_status);
 
-const mustReconnect = (post: AdminFailedPost): boolean => isConnectionLost(post.channel_status);
+const mustReconnect = (post: AdminFailedPost): boolean =>
+    isConnectionLost(post.channel_status);
 
 const postSummaryLine = (post: AdminFailedPost): string =>
     joinFilled([
@@ -76,11 +81,27 @@ const viewedPostDetails = computed((): AdminDetailRow[] => {
     }
 
     return [
-        { key: 'type', label: 'Post type', value: orDash(post.content_type_label) },
+        {
+            key: 'type',
+            label: 'Post type',
+            value: orDash(post.content_type_label),
+        },
         { key: 'via', label: 'Created via', value: postCreatedVia(post) },
-        { key: 'scheduled', label: 'Scheduled for', value: date.formatDateTime(post.scheduled_at) },
-        { key: 'failed', label: 'Failed', value: date.formatDateTime(post.failed_at) },
-        { key: 'channel', label: 'Channel status', value: channelStatusLabel(post.channel_status) },
+        {
+            key: 'scheduled',
+            label: 'Scheduled for',
+            value: date.formatDateTime(post.scheduled_at),
+        },
+        {
+            key: 'failed',
+            label: 'Failed',
+            value: date.formatDateTime(post.failed_at),
+        },
+        {
+            key: 'channel',
+            label: 'Channel status',
+            value: channelStatusLabel(post.channel_status),
+        },
     ];
 });
 
@@ -93,7 +114,6 @@ const viewedPostContext = computed((): string => {
 
     return '{}';
 });
-
 
 const emptyMessage = computed((): string => {
     if (filled(props.filters.categories)) {
@@ -109,7 +129,10 @@ const emptyMessage = computed((): string => {
 
 const retryingId = ref<string | null>(null);
 const confirmingPost = ref<AdminFailedPost | null>(null);
-const RETRY_CHECK_COPY: Record<RetryCheck, { title: string; description: string; confirm: string }> = {
+const RETRY_CHECK_COPY: Record<
+    RetryCheck,
+    { title: string; description: string; confirm: string }
+> = {
     instagram_comment: {
         title: 'Check the first comment on Instagram',
         description:
@@ -125,7 +148,7 @@ const RETRY_CHECK_COPY: Record<RetryCheck, { title: string; description: string;
     x_post: {
         title: 'Check the post on X',
         description:
-            'X never answered when TryPost sent this post, so it may be live. Retry only after checking that it is missing on X, or it will be posted twice.',
+            'X never answered when GarvIQ sent this post, so it may be live. Retry only after checking that it is missing on X, or it will be posted twice.',
         confirm: 'The post is missing, retry',
     },
 };
@@ -142,10 +165,7 @@ const isConfirmDialogOpen = computed({
     },
 });
 
-const sendRetry = (
-    post: AdminFailedPost,
-    networkChecked: boolean,
-): void => {
+const sendRetry = (post: AdminFailedPost, networkChecked: boolean): void => {
     router.post(
         retryStore.url(post.id),
         { network_checked: networkChecked },
@@ -208,13 +228,19 @@ const isRetryingAny = computed(() => filled(retryingId.value));
         >
             <template #content="{ post }">
                 <div class="flex flex-col gap-1">
-                    <Badge variant="destructive-subtle" class="w-fit">{{ errorCategoryLabel(post.error_category) }}</Badge>
+                    <Badge variant="destructive-subtle" class="w-fit">{{
+                        errorCategoryLabel(post.error_category)
+                    }}</Badge>
                     <p class="line-clamp-2">{{ post.error_message }}</p>
-                    <p class="text-xs text-muted-foreground">{{ postSummaryLine(post) }}</p>
+                    <p class="text-xs text-muted-foreground">
+                        {{ postSummaryLine(post) }}
+                    </p>
                 </div>
             </template>
             <template #date="{ post }">
-                <span :title="date.formatDateTime(post.failed_at)">{{ failedAgo(post) }}</span>
+                <span :title="date.formatDateTime(post.failed_at)">{{
+                    failedAgo(post)
+                }}</span>
             </template>
             <template #actions="{ post }">
                 <Button
@@ -263,7 +289,9 @@ const isRetryingAny = computed(() => filled(retryingId.value));
                     <Badge variant="destructive-subtle" class="w-fit">{{
                         errorCategoryLabel(viewedPost.error_category)
                     }}</Badge>
-                    <p class="text-sm text-foreground">{{ viewedPost.error_message }}</p>
+                    <p class="text-sm text-foreground">
+                        {{ viewedPost.error_message }}
+                    </p>
                 </section>
             </template>
             <template #footer>
@@ -275,13 +303,17 @@ const isRetryingAny = computed(() => filled(retryingId.value));
                     </summary>
                     <pre
                         class="mt-2 max-h-64 overflow-auto rounded-xl bg-muted px-4 py-3 font-mono text-[11px] text-foreground"
-                    >{{ viewedPostContext }}</pre>
+                        >{{ viewedPostContext }}</pre
+                    >
                 </details>
             </template>
         </PostDialog>
 
         <Dialog v-model:open="isConfirmDialogOpen">
-            <DialogContent data-testid="admin-retry-check-dialog" class="gap-0 p-0 sm:max-w-lg">
+            <DialogContent
+                data-testid="admin-retry-check-dialog"
+                class="gap-0 p-0 sm:max-w-lg"
+            >
                 <div class="flex flex-col gap-1.5 px-8 pt-7 pb-5">
                     <DialogTitle class="font-sans text-base font-emphasis">
                         {{ confirmCopy.title }}

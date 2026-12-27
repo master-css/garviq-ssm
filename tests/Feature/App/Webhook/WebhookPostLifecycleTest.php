@@ -112,7 +112,7 @@ test('creating a channel post includes labels and its channel in the payload', f
         'destination' => [
             'social_account_id' => $account->id,
             'content_type' => ContentType::LinkedInPost->value,
-            'meta' => ['document_title' => 'TryPost launch deck'],
+            'meta' => ['document_title' => 'GarvIQ launch deck'],
         ],
     ]);
 
@@ -123,7 +123,7 @@ test('creating a channel post includes labels and its channel in the payload', f
             && data_get($job->payload, 'labels.0.name') === 'Launch'
             && data_get($job->payload, 'social_account_id') === $account->id
             && data_get($job->payload, 'platform') === Platform::LinkedIn->value
-            && data_get($job->payload, 'meta.document_title') === 'TryPost launch deck';
+            && data_get($job->payload, 'meta.document_title') === 'GarvIQ launch deck';
     });
 });
 
@@ -177,7 +177,7 @@ test('scheduling a post through UpdatePost includes labels and meta from the sam
         'scheduled_at' => now()->addDay()->toIso8601String(),
         'label_ids' => [$label->id],
         'content_type' => ContentType::LinkedInPost->value,
-        'meta' => ['document_title' => 'TryPost launch deck'],
+        'meta' => ['document_title' => 'GarvIQ launch deck'],
     ], $this->user);
 
     Queue::assertPushed(DispatchWebhook::class, function (DispatchWebhook $job) use ($post, $label, $account) {
@@ -187,7 +187,7 @@ test('scheduling a post through UpdatePost includes labels and meta from the sam
             && data_get($job->payload, 'labels.0.id') === $label->id
             && data_get($job->payload, 'labels.0.name') === 'Launch'
             && data_get($job->payload, 'social_account_id') === $account->id
-            && data_get($job->payload, 'meta.document_title') === 'TryPost launch deck';
+            && data_get($job->payload, 'meta.document_title') === 'GarvIQ launch deck';
     });
 });
 
@@ -302,8 +302,8 @@ test('publishing a post queues the full webhook payload', function () {
     $post = Post::factory()->forAccount($account, ContentType::LinkedInPost)->published()->createQuietly([
         'user_id' => $this->user->id,
         'status' => PostStatus::Draft,
-        'meta' => ['document_title' => 'TryPost launch deck'],
-        'content' => '<p>Launch day. TryPost is live.</p>',
+        'meta' => ['document_title' => 'GarvIQ launch deck'],
+        'content' => '<p>Launch day. GarvIQ is live.</p>',
         'created_via' => CreatedVia::Web,
         'media' => [
             [
@@ -337,7 +337,7 @@ test('publishing a post queues the full webhook payload', function () {
             && $job->payload['labels'] === $expected['labels']
             && $job->payload['media'] === $expected['media']
             && $job->payload['social_account'] === $expected['social_account']
-            && $job->payload['meta'] === ['document_title' => 'TryPost launch deck']
+            && $job->payload['meta'] === ['document_title' => 'GarvIQ launch deck']
             && $job->payload['publish_status'] === $expected['publish_status']
             && $job->payload['platform_post_id'] === $expected['platform_post_id']
             && $job->payload['social_account_id'] === $account->id

@@ -67,7 +67,7 @@ class ResolveTikTokVideoId implements ShouldBeUnique, ShouldQueue
             return;
         } catch (LogicException) {
             if (Cache::add("tiktok-video-id:held-by-another-post:{$this->post->id}", true, now()->addDay())) {
-                Log::warning('TikTok reported a video another TryPost post holds; not assigned.', [
+                Log::warning('TikTok reported a video another GarvIQ post holds; not assigned.', [
                     'post_id' => $this->post->id,
                     'video_id' => $videoId,
                 ]);

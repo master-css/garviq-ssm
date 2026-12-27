@@ -73,7 +73,7 @@ test('the post details deep link receives the latest saved post metrics', functi
     Http::assertNothingSent();
 });
 
-test('a publication without a TryPost post returns its details and latest metrics', function () {
+test('a publication without a GarvIQ post returns its details and latest metrics', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create(['user_id' => $user->id]);
     $workspace->members()->attach($user->id, membershipPivot('admin'));

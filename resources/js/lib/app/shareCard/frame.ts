@@ -106,7 +106,7 @@ export const paintPanel = (context: CanvasRenderingContext2D): Box => {
 /** The grid the logo's paths are drawn on. */
 const LOGO_GRID = 410;
 
-/** The TryPost mark, the four quarters of `AppLogo.vue`. */
+/** The GarvIQ mark, the four quarters of `AppLogo.vue`. */
 export const paintLogo = (context: CanvasRenderingContext2D, at: Point, size: number): void => {
     const quarters: [string, string][] = [
         ['M410 109.736V410H128.863L410 109.736Z', '#3660E0'],

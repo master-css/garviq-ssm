@@ -18,7 +18,7 @@ import Opencode from '@thesvg/vue/opencode';
 import { filled } from '@/lib/helpers';
 import type { McpAppLogo, McpClient } from '@/types/app/mcp';
 
-/** TryPost's page in the ChatGPT app store. */
+/** GarvIQ's page in the ChatGPT app store. */
 const CHATGPT_APP_URL =
     'https://chatgpt.com/plugins/plugin_asdk_app_6ad0fbec07f4819191139b8a00f5f129';
 

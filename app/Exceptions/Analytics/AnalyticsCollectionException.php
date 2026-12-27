@@ -36,7 +36,7 @@ class AnalyticsCollectionException extends Exception
         return new self('malformed', $message);
     }
 
-    /** A paid read TryPost did not make: the job ends without a retry, a failure or a log. */
+    /** A paid read GarvIQ did not make: the job ends without a retry, a failure or a log. */
     public static function skipped(string $message): self
     {
         return new self('skipped', $message, skipped: true);
@@ -61,7 +61,7 @@ class AnalyticsCollectionException extends Exception
     public static function unlessPermitted(SocialAccount $account, GatedFeature $feature): void
     {
         if (! ChannelPermissions::enabled($account->platform, $feature)) {
-            throw new self('permission', "TryPost does not ask for the scopes {$feature->value} needs");
+            throw new self('permission', "GarvIQ does not ask for the scopes {$feature->value} needs");
         }
 
         $missing = ChannelPermissions::missingScope($account, $feature);

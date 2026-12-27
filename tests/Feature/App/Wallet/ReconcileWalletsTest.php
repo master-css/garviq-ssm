@@ -500,7 +500,7 @@ test('replies of a thread sent while wallet billing was off are never back-charg
         ->and(WalletTransaction::query()->where('type', TransactionType::Adjustment)->whereMorphedTo('chargeable', $post)->exists())->toBeFalse();
 });
 
-test('only X posts TryPost published are back-charged', function () {
+test('only X posts GarvIQ published are back-charged', function () {
     xCreateChargeAt($this->now->subHours(2), failedXPost($this->channel));
     $imported = Post::factory()->forAccount($this->channel)->imported()->create(['published_at' => $this->now->subHour()]);
     $bluesky = Post::factory()->forAccount(SocialAccount::factory()->bluesky()->create(['workspace_id' => $this->channel->workspace_id]))->published()->create(['published_at' => $this->now->subHour()]);

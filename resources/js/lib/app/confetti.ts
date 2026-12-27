@@ -58,12 +58,12 @@ const BRAND_TOKENS = [
 ];
 
 const FALLBACK_COLORS = [
-    '#ddd6fe',
-    '#6d28d9',
-    '#a78bfa',
-    '#2563eb',
-    '#d97706',
-    '#ff8575',
+    '#f4e4b8',
+    '#24467a',
+    '#d9a11e',
+    '#3a5cb0',
+    '#c98a12',
+    '#ee9382',
 ];
 
 const bursts = new Set<Burst>();
@@ -205,7 +205,9 @@ const tick = (now: number): void => {
         }
 
         const opacity =
-            progress < FADE_FROM ? 1 : 1 - (progress - FADE_FROM) / (1 - FADE_FROM);
+            progress < FADE_FROM
+                ? 1
+                : 1 - (progress - FADE_FROM) / (1 - FADE_FROM);
         const drag = Math.pow(DRAG, step);
 
         for (const particle of burst.particles) {

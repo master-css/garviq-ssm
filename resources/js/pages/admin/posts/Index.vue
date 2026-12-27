@@ -16,7 +16,13 @@ import date from '@/date';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import { filled } from '@/lib/helpers';
 import { index as postsIndex } from '@/routes/admin/posts';
-import type { AdminFailedPost, AdminPublishedPost, AdminPublishingStats, ErrorCategory, ErrorCategoryCount } from '@/types/admin/posts';
+import type {
+    AdminFailedPost,
+    AdminPublishedPost,
+    AdminPublishingStats,
+    ErrorCategory,
+    ErrorCategoryCount,
+} from '@/types/admin/posts';
 import type { AdminRangeProps, ScrollPage } from '@/types/admin/shared';
 import type { AnalyticsFilters } from '@/types/analytics';
 import type { PlatformValue } from '@/types/platform';
@@ -40,7 +46,10 @@ const props = defineProps<
         categories: ErrorCategoryCount[];
         alarmingFailureRate: number;
         networks: PlatformValue[];
-        filters: AnalyticsFilters & { networks: PlatformValue[]; categories: ErrorCategory[] };
+        filters: AnalyticsFilters & {
+            networks: PlatformValue[];
+            categories: ErrorCategory[];
+        };
     }
 >();
 
@@ -65,13 +74,17 @@ const filterQuery = computed(
 );
 
 const reloadList = (list: PostsTab, extra: string[]): void => {
-    router.get(postsIndex.url({ mergeQuery: filterQuery.value }), {}, {
-        only: [list, 'filters', ...extra],
-        reset: [list],
-        preserveState: true,
-        preserveScroll: true,
-        replace: true,
-    });
+    router.get(
+        postsIndex.url({ mergeQuery: filterQuery.value }),
+        {},
+        {
+            only: [list, 'filters', ...extra],
+            reset: [list],
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        },
+    );
 };
 
 const reloadForNetworks = (): void => {
@@ -97,7 +110,7 @@ const rangeSubtitle = computed((): string =>
 
     <AdminLayout
         title="Posts"
-        description="What TryPost sent to the networks, across every workspace."
+        description="What GarvIQ sent to the networks, across every workspace."
     >
         <PageTabs
             :model-value="tab"

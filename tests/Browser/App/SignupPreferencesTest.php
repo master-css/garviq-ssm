@@ -166,7 +166,7 @@ test('the register page opened from an invite sends the browser language with th
     $page->assertNoJavaScriptErrors();
 });
 
-test('with several browser languages the first one TryPost supports wins', function (array $browserLanguages, string $expected) {
+test('with several browser languages the first one GarvIQ supports wins', function (array $browserLanguages, string $expected) {
     config()->set('trypost.self_hosted', false);
 
     $page = visit(route('login'))->withLocale('en-US');

@@ -50,10 +50,10 @@ return [
             'calendar_tooltip' => 'Planlanan ve yayınlanan tüm gönderilerini tek yerde, aylık ya da haftalık gör.',
             'ai' => 'Yapay zekâ yazma asistanı',
             'ai_tooltip' => 'Gönderilerini yapay zekâyla yaz, yeniden yaz ve tonunu ayarla; kendi dilinde.',
-            'mcp' => 'TryPost’u Claude veya ChatGPT’den kullan',
+            'mcp' => 'GarvIQ’u Claude veya ChatGPT’den kullan',
             'mcp_tooltip' => 'Claude, ChatGPT veya başka bir yapay zekâ bağla. Gönderi oluşturmasını ve planlamasını, sıranı doldurmasını, fikirleri düzenlemesini ve büyümeni göstermesini iste.',
             'repurpose' => 'Otomatik video yeniden paylaşımı',
-            'repurpose_tooltip' => 'Instagram’da bir video mu paylaştın? TryPost onu otomatik olarak TikTok, YouTube, Facebook ve diğer ağlarında yeniden paylaşır.',
+            'repurpose_tooltip' => 'Instagram’da bir video mu paylaştın? GarvIQ onu otomatik olarak TikTok, YouTube, Facebook ve diğer ağlarında yeniden paylaşır.',
             'analytics' => 'Gelişmiş analiz',
             'analytics_tooltip' => 'Tüm ağlarını birlikte gör, örneğin toplam takipçini, ya da ağa ve gönderiye göre filtrele. Görüntülenme, erişim, beğeni, yorum ve dahası; neyin işe yaradığını bil.',
             'team' => 'Sınırsız ekip üyesi',
@@ -125,7 +125,7 @@ return [
     'wallet' => [
         'subscription_required' => 'Henüz bir planınız yok. Bakiye yüklemek için önce abone olun.',
         'subscribe' => 'Şimdi abone ol',
-        'checkout_item' => 'TryPost bakiyesi: :amount ABD$',
+        'checkout_item' => 'GarvIQ bakiyesi: :amount ABD$',
         'balance' => [
             'title' => 'Güncel bakiye',
             'description' => 'X\'teki gönderilerinizin ve Insights\'ın ücretini öder.',

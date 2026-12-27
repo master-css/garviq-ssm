@@ -75,12 +75,14 @@ const loopedReviews = [
             </div>
 
             <div
-                :class="['my-auto flex w-full flex-col gap-6', widthClass[width]]"
+                :class="[
+                    'my-auto flex w-full flex-col gap-6',
+                    widthClass[width],
+                ]"
                 data-testid="auth-content"
             >
                 <div class="flex flex-col items-center gap-4 text-center">
                     <AppLogo
-                        variant="mark"
                         class="motion-auth-logo text-[38px]"
                         data-testid="auth-logo"
                     />
@@ -132,7 +134,6 @@ const loopedReviews = [
             <div
                 class="relative flex h-full flex-col items-center overflow-hidden rounded-[20px] bg-primary-subtle px-12 pt-14 text-center xl:px-16"
             >
-
                 <h2
                     class="motion-auth-reveal max-w-lg font-heading text-[clamp(30px,3.2vw,48px)] leading-[1.12] font-normal tracking-[-0.03em] text-balance text-foreground"
                 >

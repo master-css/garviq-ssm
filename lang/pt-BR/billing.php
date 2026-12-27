@@ -50,10 +50,10 @@ return [
             'calendar_tooltip' => 'Veja todos os posts agendados e publicados num só lugar, por mês ou por semana.',
             'ai' => 'Assistente de IA para escrever',
             'ai_tooltip' => 'Escreva, reescreva e ajuste o tom dos seus posts com a IA, no seu idioma.',
-            'mcp' => 'Use o TryPost pelo Claude ou ChatGPT',
+            'mcp' => 'Use o GarvIQ pelo Claude ou ChatGPT',
             'mcp_tooltip' => 'Conecte o Claude, o ChatGPT ou outra IA. Peça para criar e agendar posts, encher a fila, organizar ideias e mostrar seu crescimento.',
             'repurpose' => 'Republicação automática de vídeos',
-            'repurpose_tooltip' => 'Postou um vídeo no Instagram? O TryPost republica ele automaticamente no TikTok, no YouTube, no Facebook e nas suas outras redes.',
+            'repurpose_tooltip' => 'Postou um vídeo no Instagram? O GarvIQ republica ele automaticamente no TikTok, no YouTube, no Facebook e nas suas outras redes.',
             'analytics' => 'Análises avançadas',
             'analytics_tooltip' => 'Veja todas as suas redes juntas, como o total de seguidores, ou filtre por rede e por post. Views, alcance, curtidas, comentários e mais, para saber o que dá resultado.',
             'team' => 'Membros de equipe ilimitados',
@@ -125,7 +125,7 @@ return [
     'wallet' => [
         'subscription_required' => 'Você ainda não tem um plano. Para adicionar saldo, assine primeiro.',
         'subscribe' => 'Assinar agora',
-        'checkout_item' => 'Saldo TryPost: US$ :amount',
+        'checkout_item' => 'Saldo GarvIQ: US$ :amount',
         'balance' => [
             'title' => 'Saldo atual',
             'description' => 'Paga seus posts e Insights no X.',

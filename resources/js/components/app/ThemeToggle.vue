@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
 import { IconMoon, IconSun } from '@tabler/icons-vue';
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 
 import PreferencesController from '@/actions/App/Http/Controllers/App/Settings/PreferencesController';
 import { applyTheme, type Theme } from '@/preferences';
@@ -11,17 +11,32 @@ type ResolvedTheme = Exclude<Theme, 'system'>;
 
 const page = usePage<SharedData>();
 
-const resolve = (theme: Theme | undefined): ResolvedTheme => {
-    if (theme === 'light' || theme === 'dark') {
-        return theme;
-    }
+const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+const systemPrefersDark = ref(colorScheme.matches);
 
-    return document.documentElement.classList.contains('dark')
-        ? 'dark'
-        : 'light';
+const syncColorScheme = (): void => {
+    systemPrefersDark.value = colorScheme.matches;
 };
 
-const current = ref<ResolvedTheme>(resolve(page.props.auth.user?.theme));
+colorScheme.addEventListener('change', syncColorScheme);
+
+onBeforeUnmount(() => {
+    colorScheme.removeEventListener('change', syncColorScheme);
+});
+
+const current = computed<ResolvedTheme>(() => {
+    const theme = page.props.auth.user?.theme;
+
+    if (theme === 'dark') {
+        return 'dark';
+    }
+
+    if (theme === 'light') {
+        return 'light';
+    }
+
+    return systemPrefersDark.value ? 'dark' : 'light';
+});
 
 const currentIcon = computed(() =>
     current.value === 'dark' ? IconMoon : IconSun,
@@ -34,7 +49,6 @@ const nextTheme = computed<ResolvedTheme>(() =>
 const toggleTheme = (): void => {
     const theme = nextTheme.value;
 
-    current.value = theme;
     applyTheme(theme);
     router.patch(
         PreferencesController.update.url(),

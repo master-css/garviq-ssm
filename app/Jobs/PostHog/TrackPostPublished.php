@@ -81,7 +81,7 @@ class TrackPostPublished implements ShouldQueue
     }
 
     /**
-     * Whether the account published in TryPost before this group, decided by
+     * Whether the account published in GarvIQ before this group, decided by
      * time (then id) rather than by status: two groups settling together
      * would each see the other already published.
      *

@@ -92,7 +92,7 @@ class UpsertAnalyticsPublication
     }
 
     /**
-     * Moves a TryPost publication to the id the network reports, merging the
+     * Moves a GarvIQ publication to the id the network reports, merging the
      * discovery already stored under it, and moves the post to that id too.
      */
     public function reconcileRemoteId(AnalyticsPublication $publication, string $remoteId): void
@@ -116,10 +116,10 @@ class UpsertAnalyticsPublication
     }
 
     /**
-     * Merges the discovery stored under `$remoteId` into a TryPost publication
+     * Merges the discovery stored under `$remoteId` into a GarvIQ publication
      * that the network reports under another id, while the post keeps the id it
      * was published under: a Facebook video or reel is known by its video id to
-     * the post (repurpose skips what TryPost published by that id) and by its
+     * the post (repurpose skips what GarvIQ published by that id) and by its
      * Page post id to discovery. Only into a publication still available and
      * on the post's own id, both checked under its lock. False when nothing
      * was merged.
@@ -229,7 +229,7 @@ class UpsertAnalyticsPublication
             ->first();
 
         if ($post === null) {
-            throw new LogicException('The remote id is already attached to another TryPost publication.');
+            throw new LogicException('The remote id is already attached to another GarvIQ publication.');
         }
 
         DeleteOwnedMedia::forPosts([$post->id]);
@@ -395,7 +395,7 @@ class UpsertAnalyticsPublication
     }
 
     /**
-     * A TryPost write that found its publication under the Page post carrying
+     * A GarvIQ write that found its publication under the Page post carrying
      * the post's Facebook video or photo (the post kept on its media id, the
      * publication merged under its Page post id) keeps what discovery reported
      * about that Page post: its link, time, type and text.
