@@ -84,14 +84,14 @@
     --series-8: #c0392b;
     --series-9: #0e8fa0;
     --series-10: #7a5c12;
-    --sidebar: #f5f1e7;
-    --sidebar-foreground: #0e1f3d;
-    --sidebar-primary: #24467a;
-    --sidebar-primary-foreground: #faf8f3;
-    --sidebar-accent: #eae3d3;
-    --sidebar-accent-foreground: #0e1f3d;
-    --sidebar-action-hover: rgb(14 31 61 / 0.07);
-    --sidebar-border: #e0d9c8;
+    --sidebar: #0e1f3d;
+    --sidebar-foreground: #f5f1e6;
+    --sidebar-primary: #d9a11e;
+    --sidebar-primary-foreground: #0e1f3d;
+    --sidebar-accent: #1b355c;
+    --sidebar-accent-foreground: #faf8f3;
+    --sidebar-action-hover: rgb(255 255 255 / 0.1);
+    --sidebar-border: #1e3353;
     --sidebar-ring: #d9a11e;
     --font-sans:
         'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
