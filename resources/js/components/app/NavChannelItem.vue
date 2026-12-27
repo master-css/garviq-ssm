@@ -51,7 +51,7 @@ const emit = defineEmits<{
 }>();
 
 const channelActionClass =
-    'top-1.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-action-hover active:translate-y-[0.5px] transition-[opacity,background-color,color,border-color] duration-[200ms,150ms,150ms,150ms] ease-[ease-in-out,ease-out,ease-out,ease-out] [&>svg]:text-muted-foreground md:opacity-0 md:group-hover/channel:opacity-100 md:group-has-focus-visible/channel:opacity-100 motion-reduce:transition-none';
+    'top-1.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-action-hover active:translate-y-[0.5px] transition-[opacity,background-color,color,border-color] duration-[200ms,150ms,150ms,150ms] ease-[ease-in-out,ease-out,ease-out,ease-out] [&>svg]:text-sidebar-foreground/60 md:opacity-0 md:group-hover/channel:opacity-100 md:group-has-focus-visible/channel:opacity-100 motion-reduce:transition-none';
 const channelCardItemClass =
     'flex min-h-8 items-center gap-2 rounded-md py-2 ps-2 pe-3 text-sm leading-4 font-medium outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground';
 
@@ -73,7 +73,9 @@ const hoverCardOpen = computed((): false | undefined => {
 });
 
 const isCurrent = computed(() => isActiveChannel(props.channel.id));
-const hasScheduledPosts = computed(() => props.channel.scheduled_posts_count > 0);
+const hasScheduledPosts = computed(
+    () => props.channel.scheduled_posts_count > 0,
+);
 const lostConnection = computed(() => isConnectionLost(props.channel.status));
 
 const avatarStatus = computed((): SidebarChannel['status'] | null => {
@@ -130,7 +132,7 @@ const composePost = (): void => {
         <button
             v-if="reorderable"
             type="button"
-            class="absolute top-2 -start-3.5 z-10 flex h-5 w-3.5 cursor-grab items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-hidden transition-opacity group-hover/channel:opacity-100 group-data-[collapsible=icon]:hidden focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring active:cursor-grabbing max-md:hidden"
+            class="absolute -start-3.5 top-2 z-10 flex h-5 w-3.5 cursor-grab items-center justify-center rounded-sm text-sidebar-foreground/60 opacity-0 outline-hidden transition-opacity group-hover/channel:opacity-100 group-data-[collapsible=icon]:hidden focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sidebar-ring active:cursor-grabbing max-md:hidden"
             :aria-label="handleLabel($t)"
             :title="handleLabel($t)"
             :data-channel-handle="`sidebar:${channel.id}`"
@@ -139,16 +141,12 @@ const composePost = (): void => {
         >
             <IconGripVertical class="size-3.5" />
         </button>
-        <HoverCard
-            :open-delay="100"
-            :close-delay="150"
-            :open="hoverCardOpen"
-        >
+        <HoverCard :open-delay="100" :close-delay="150" :open="hoverCardOpen">
             <HoverCardTrigger as-child>
                 <SidebarMenuButton
                     as-child
                     :is-active="isCurrent"
-                    class="h-9 gap-2 py-1 ps-2 pe-8 max-md:pe-16 group-hover/channel:pe-16 group-has-focus-visible/channel:pe-16 data-[active=true]:bg-transparent data-[active=true]:hover:bg-sidebar-accent [&:has(~[data-sidebar=group-action]:hover)]:bg-sidebar-accent group-data-[collapsible=icon]:overflow-visible group-data-[collapsible=icon]:p-0.5! group-data-[collapsible=icon]:data-[active=true]:bg-sidebar-accent"
+                    class="h-9 gap-2 py-1 ps-2 pe-8 group-hover/channel:pe-16 group-has-focus-visible/channel:pe-16 group-data-[collapsible=icon]:overflow-visible group-data-[collapsible=icon]:p-0.5! data-[active=true]:bg-transparent data-[active=true]:text-sidebar-foreground group-data-[collapsible=icon]:data-[active=true]:bg-sidebar-accent data-[active=true]:hover:bg-sidebar-accent max-md:pe-16 [&:has(~[data-sidebar=group-action]:hover)]:bg-sidebar-accent data-[active=true]:[&>svg]:text-sidebar-foreground/60"
                 >
                     <Link
                         :href="channelPublishUrl(channel.id)"
@@ -210,15 +208,12 @@ const composePost = (): void => {
                 </Link>
             </HoverCardContent>
         </HoverCard>
-        <TooltipProvider
-            v-if="showsReconnectDot"
-            :delay-duration="200"
-        >
+        <TooltipProvider v-if="showsReconnectDot" :delay-duration="200">
             <Tooltip>
                 <TooltipTrigger as-child>
                     <button
                         type="button"
-                        class="absolute start-1.5 top-0.5 z-10 size-2 cursor-pointer rounded-full bg-destructive ring-2 ring-sidebar outline-hidden focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:start-0 group-data-[collapsible=icon]:top-0"
+                        class="absolute start-1.5 top-0.5 z-10 size-2 cursor-pointer rounded-full bg-destructive ring-2 ring-sidebar outline-hidden group-data-[collapsible=icon]:start-0 group-data-[collapsible=icon]:top-0 focus-visible:ring-sidebar-ring"
                         :aria-label="$t('channels.reconnect')"
                         :data-testid="`sidebar-channel-${channel.id}-lost`"
                         @click="reconnect"
@@ -249,7 +244,10 @@ const composePost = (): void => {
         </SidebarGroupAction>
 
         <SidebarGroupAction
-            :class="['right-0.5 aria-expanded:bg-transparent', channelActionClass]"
+            :class="[
+                'right-0.5 aria-expanded:bg-transparent',
+                channelActionClass,
+            ]"
             :aria-label="
                 $t('sidebar.channel_submenu', {
                     name: channelName(channel),
@@ -284,12 +282,15 @@ const composePost = (): void => {
                                 :data-testid="`sidebar-channel-${channel.id}-publish`"
                             >
                                 <IconCalendarEvent />
-                                <span class="min-w-0 flex-1 truncate">{{ $t('channels.publish') }}</span>
+                                <span class="min-w-0 flex-1 truncate">{{
+                                    $t('channels.publish')
+                                }}</span>
                                 <span
                                     v-if="hasScheduledPosts"
                                     class="flex w-6 shrink-0 justify-center tabular-nums"
                                     :data-testid="`sidebar-channel-${channel.id}-publish-count`"
-                                >{{ channel.scheduled_posts_count }}</span>
+                                    >{{ channel.scheduled_posts_count }}</span
+                                >
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
