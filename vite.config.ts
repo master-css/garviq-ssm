@@ -1,4 +1,3 @@
-
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
@@ -9,6 +8,12 @@ import { defineConfig } from 'vite';
 import { buildInfo } from './vite/build-info';
 
 export default defineConfig({
+    server: {
+        origin: 'http://localhost:5173',
+        cors: {
+            origin: 'http://localhost:8000',
+        },
+    },
     plugins: [
         laravel({
             input: ['resources/js/app.ts', 'resources/css/app.css'],

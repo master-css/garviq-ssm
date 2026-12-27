@@ -13,12 +13,12 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\ValidatedInput;
 
 /**
- * Narrows publications by the labels of their TryPost post and, for one channel, by post type.
+ * Narrows publications by the labels of their GarvIQ post and, for one channel, by post type.
  * Without a platform (the workspace Insights, across every network) it narrows by label only.
  *
  * Expects the publication query aliased as `publication`, left-joined to its post as `destination`.
  * A publication with a post platform takes that post platform's content type; one without (published
- * outside TryPost and never imported) is typed through ContentType::fromPublication(), and an unknown
+ * outside GarvIQ and never imported) is typed through ContentType::fromPublication(), and an unknown
  * publication type matches no post type. A publication without a post carries no labels, so it only
  * matches the untagged option.
  */

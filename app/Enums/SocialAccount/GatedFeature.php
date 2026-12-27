@@ -9,7 +9,7 @@ use App\Enums\PostPlatform\ContentType;
 use App\Support\ThreadReplies;
 
 /**
- * What TryPost does on a channel that needs the account to have granted a
+ * What GarvIQ does on a channel that needs the account to have granted a
  * scope. Which scopes, per network, is that network's `permissions` setting in
  * `config/trypost.php`, read by `App\Support\ChannelPermissions`.
  */
@@ -87,7 +87,7 @@ enum GatedFeature: string
     }
 
     /**
-     * A read TryPost skips quietly without its scope (Facebook `read_insights`,
+     * A read GarvIQ skips quietly without its scope (Facebook `read_insights`,
      * YouTube Analytics, Mastodon private posts): the data is only thinner, so the channel is never
      * told to reconnect for it.
      */

@@ -25,7 +25,7 @@ import {
 import type { MediaItem } from '@/types/app/media';
 
 /**
- * The details of a network publication that has no TryPost post: what the
+ * The details of a network publication that has no GarvIQ post: what the
  * analytics sync stored (text, thumbnail, metrics) and a link to the network.
  */
 const props = defineProps<{
@@ -36,7 +36,6 @@ const props = defineProps<{
 const open = defineModel<boolean>('open', { required: true });
 
 const publication = computed(() => props.detail.publication);
-
 
 const isDeletedOnNetwork = computed(
     () => publication.value.availability === PublicationAvailability.Deleted,
@@ -50,7 +49,8 @@ const accountName = computed(
 );
 
 const permalink = computed(() =>
-    publication.value.permalink && /^https:\/\//i.test(publication.value.permalink)
+    publication.value.permalink &&
+    /^https:\/\//i.test(publication.value.permalink)
         ? publication.value.permalink
         : null,
 );

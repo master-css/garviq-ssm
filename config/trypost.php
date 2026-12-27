@@ -340,7 +340,7 @@ return [
     |
     */
 
-    'user_agent' => env('TRYPOST_USER_AGENT', 'TryPost.it/1.0 (+https://trypost.it)'),
+    'user_agent' => env('TRYPOST_USER_AGENT', 'GarvIQ/1.0 (+https://trypost.it)'),
 
     /*
     |--------------------------------------------------------------------------

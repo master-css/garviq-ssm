@@ -6,8 +6,8 @@ import { computed } from 'vue';
 import EmptyMessage from '@/components/admin/shared/EmptyMessage.vue';
 import SettingsListRow from '@/components/settings/SettingsListRow.vue';
 import SettingsSection from '@/components/settings/SettingsSection.vue';
-import { Badge } from '@/components/ui/badge';
 import type { BadgeVariant } from '@/components/ui/badge';
+import { Badge } from '@/components/ui/badge';
 import date from '@/date';
 import { countLabel, joinFilled } from '@/lib/admin/format';
 import { blank, filled } from '@/lib/helpers';
@@ -18,7 +18,10 @@ import type { AdminUserIntegrationsData } from '@/types/admin/users';
 import type { BrandLogo } from '@/types/brand-logo';
 import type { WebhookStatusValue } from '@/types/webhook-status';
 
-const WEBHOOK_STATUS_BADGES: Record<WebhookStatusValue, { label: string; variant: BadgeVariant }> = {
+const WEBHOOK_STATUS_BADGES: Record<
+    WebhookStatusValue,
+    { label: string; variant: BadgeVariant }
+> = {
     enabled: { label: 'Enabled', variant: 'success' },
     paused: { label: 'Paused', variant: 'warning' },
     disabled: { label: 'Disabled', variant: 'destructive' },
@@ -82,7 +85,11 @@ const apiKeys = computed(() =>
     props.data.api_keys.map((key) => ({
         id: key.id,
         name: orUnnamed(key.name),
-        detail: joinFilled([key.workspace_name, created(key.created_at), lastUsed(key.last_used_at)]),
+        detail: joinFilled([
+            key.workspace_name,
+            created(key.created_at),
+            lastUsed(key.last_used_at),
+        ]),
         revoked: key.revoked,
     })),
 );
@@ -96,7 +103,10 @@ const mcpApps = computed(() =>
             name: orUnnamed(app.client),
             logo,
             logoClass: cn('text-foreground', logoClass),
-            detail: joinFilled([app.workspace_name, lastUsed(app.last_used_at)]),
+            detail: joinFilled([
+                app.workspace_name,
+                lastUsed(app.last_used_at),
+            ]),
         };
     }),
 );
@@ -120,7 +130,10 @@ const mediaSources = computed(() =>
         testId: `admin-user-media-source-${source.source}`,
         label: source.label,
         logo: mediaSourceLogos[source.source].logo,
-        logoClass: cn('text-foreground', mediaSourceLogos[source.source].logoClass),
+        logoClass: cn(
+            'text-foreground',
+            mediaSourceLogos[source.source].logoClass,
+        ),
         connected: connectedOn(source.connected_at),
     })),
 );
@@ -129,9 +142,15 @@ const mediaSources = computed(() =>
 <template>
     <div class="flex flex-col gap-10" data-testid="admin-user-integrations">
         <SettingsSection title="API keys">
-            <EmptyMessage v-if="blank(data.api_keys)">No API keys.</EmptyMessage>
+            <EmptyMessage v-if="blank(data.api_keys)"
+                >No API keys.</EmptyMessage
+            >
             <ul v-else class="flex flex-col gap-2">
-                <SettingsListRow v-for="key in apiKeys" :key="key.id" :icon="IconKey">
+                <SettingsListRow
+                    v-for="key in apiKeys"
+                    :key="key.id"
+                    :icon="IconKey"
+                >
                     <p class="truncate text-sm font-emphasis text-foreground">
                         {{ key.name }}
                     </p>
@@ -139,7 +158,9 @@ const mediaSources = computed(() =>
                         {{ key.detail }}
                     </p>
                     <template #actions>
-                        <Badge v-if="key.revoked" variant="secondary">Revoked</Badge>
+                        <Badge v-if="key.revoked" variant="secondary"
+                            >Revoked</Badge
+                        >
                         <Badge v-else variant="success">Active</Badge>
                     </template>
                 </SettingsListRow>
@@ -148,9 +169,11 @@ const mediaSources = computed(() =>
 
         <SettingsSection
             title="AI apps (MCP)"
-            description="The AI apps connected to TryPost with this user's account."
+            description="The AI apps connected to GarvIQ with this user's account."
         >
-            <EmptyMessage v-if="blank(data.mcp_apps)">No AI app connected.</EmptyMessage>
+            <EmptyMessage v-if="blank(data.mcp_apps)"
+                >No AI app connected.</EmptyMessage
+            >
             <ul v-else class="flex flex-col gap-2">
                 <SettingsListRow
                     v-for="app in mcpApps"
@@ -173,9 +196,15 @@ const mediaSources = computed(() =>
             title="Webhooks"
             description="In the workspaces this user is in."
         >
-            <EmptyMessage v-if="blank(data.webhooks)">No webhooks.</EmptyMessage>
+            <EmptyMessage v-if="blank(data.webhooks)"
+                >No webhooks.</EmptyMessage
+            >
             <ul v-else class="flex flex-col gap-2">
-                <SettingsListRow v-for="webhook in webhooks" :key="webhook.id" :icon="IconWebhook">
+                <SettingsListRow
+                    v-for="webhook in webhooks"
+                    :key="webhook.id"
+                    :icon="IconWebhook"
+                >
                     <p class="truncate text-sm font-emphasis text-foreground">
                         {{ webhook.host }}
                     </p>
@@ -183,14 +212,18 @@ const mediaSources = computed(() =>
                         {{ webhook.detail }}
                     </p>
                     <template #actions>
-                        <Badge :variant="webhook.badge.variant">{{ webhook.badge.label }}</Badge>
+                        <Badge :variant="webhook.badge.variant">{{
+                            webhook.badge.label
+                        }}</Badge>
                     </template>
                 </SettingsListRow>
             </ul>
         </SettingsSection>
 
         <SettingsSection title="Media sources">
-            <EmptyMessage v-if="blank(data.media_sources)">No media source connected.</EmptyMessage>
+            <EmptyMessage v-if="blank(data.media_sources)"
+                >No media source connected.</EmptyMessage
+            >
             <ul v-else class="flex flex-col gap-2">
                 <SettingsListRow
                     v-for="source in mediaSources"

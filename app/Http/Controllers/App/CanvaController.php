@@ -35,7 +35,7 @@ use Throwable;
 /**
  * The Canva popup: sign in (PKCE) when needed, open a new design at the
  * preset size or reopen the design a media item came from, and turn
- * "Return to TryPost" into a queued PNG export.
+ * "Return to GarvIQ" into a queued PNG export.
  *
  * The composer names each popup with a nonce. Canva's pages cut the popup
  * off from its opener, so the result is delivered under that nonce: the

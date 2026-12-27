@@ -50,10 +50,10 @@ return [
             'calendar_tooltip' => '在一个地方按月或按周查看所有已排期和已发布的帖子。',
             'ai' => 'AI 写作助手',
             'ai_tooltip' => '用 AI 撰写、改写帖子并调整语气，支持你的语言。',
-            'mcp' => '在 Claude 或 ChatGPT 中使用 TryPost',
+            'mcp' => '在 Claude 或 ChatGPT 中使用 GarvIQ',
             'mcp_tooltip' => '连接 Claude、ChatGPT 或其他 AI。让它创建和排期帖子、填充队列、整理点子，并展示你的增长。',
             'repurpose' => '视频自动转发',
-            'repurpose_tooltip' => '在 Instagram 发了视频？TryPost 会自动把它转发到 TikTok、YouTube、Facebook 和你的其他平台。',
+            'repurpose_tooltip' => '在 Instagram 发了视频？GarvIQ 会自动把它转发到 TikTok、YouTube、Facebook 和你的其他平台。',
             'analytics' => '高级数据分析',
             'analytics_tooltip' => '把所有平台合起来看，比如粉丝总数，也可以按平台和帖子筛选。观看、覆盖、点赞、评论等数据，帮你知道什么最有效。',
             'team' => '不限团队成员',
@@ -125,7 +125,7 @@ return [
     'wallet' => [
         'subscription_required' => '你还没有套餐。要充值，请先订阅。',
         'subscribe' => '立即订阅',
-        'checkout_item' => 'TryPost 余额：:amount 美元',
+        'checkout_item' => 'GarvIQ 余额：:amount 美元',
         'balance' => [
             'title' => '当前余额',
             'description' => '用于支付你在 X 上的帖子和 Insights 费用。',

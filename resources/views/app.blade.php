@@ -30,17 +30,17 @@
              first paint doesn't flash before CSS loads. --}}
         <style>
             html {
-                background-color: #ffffff;
+                background-color: #faf8f3;
                 color-scheme: light;
             }
 
             html.dark {
-                background-color: #111111;
+                background-color: #0a1629;
                 color-scheme: dark;
             }
         </style>
 
-        <title data-inertia>{{ config('app.name', 'TryPost.it') }}</title>
+        <title data-inertia>{{ config('app.name', 'GarvIQ') }}</title>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">

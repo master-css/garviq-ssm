@@ -19,7 +19,7 @@ export const ScheduleMode = {
 export type ScheduleModeValue = (typeof ScheduleMode)[keyof typeof ScheduleMode];
 
 export const PostOrigin = {
-    TryPost: 'trypost',
+    GarvIQ: 'trypost',
     Network: 'network',
 } as const;
 

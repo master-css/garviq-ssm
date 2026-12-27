@@ -314,7 +314,7 @@ test('an empty tab shows its illustration, copy and a new post button that opens
     $page->assertVisible('@post-composer-dialog')->assertNoJavaScriptErrors();
 })->with(['drafts']);
 
-test('a workspace without channels is welcomed with connect and invite actions', function () {
+test('a workspace without channels is welcomed with a connect action only', function () {
     $user = User::factory()->create(['timezone' => 'UTC']);
     $workspace = Workspace::factory()->create([
         'user_id' => $user->id,
@@ -329,16 +329,9 @@ test('a workspace without channels is welcomed with connect and invite actions',
     waitFor($page, '@publish-welcome');
 
     $page->assertSeeIn('@publish-welcome', __('posts.publish.welcome.title'))
-        ->assertSeeIn('@publish-welcome-invite', __('posts.publish.welcome.invite'))
+        ->assertMissing('@publish-welcome-invite')
         ->assertMissing('@publish-empty-new-post-drafts')
-        ->click('@publish-welcome-invite');
-    waitFor($page, '@invite-member-dialog');
-
-    $page->assertVisible('@invite-email')
-        ->click('@invite-member-cancel');
-    waitFor($page, '@publish-welcome-connect');
-
-    $page->click('@publish-welcome-connect');
+        ->click('@publish-welcome-connect');
     waitFor($page, '@connect-channel-dialog');
 
     $page->assertVisible('@connect-channel-dialog')->assertNoJavaScriptErrors();

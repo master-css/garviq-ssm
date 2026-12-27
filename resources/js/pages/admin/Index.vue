@@ -37,12 +37,16 @@ const props = defineProps<{
 
 const attention = computed(() => props.dashboard.attention);
 
-const chartSubtitle = computed((): string => `Last ${props.dashboard.chart_days} days`);
+const chartSubtitle = computed(
+    (): string => `Last ${props.dashboard.chart_days} days`,
+);
 
 const hasOverduePosts = computed(() => attention.value.overdue_posts > 0);
 const hasStuckPosts = computed(() => attention.value.stuck_posts > 0);
 const hasFailedJobs = computed(() => attention.value.failed_jobs > 0);
-const hasPostsOnLostChannels = computed(() => attention.value.posts_on_lost_channels.posts > 0);
+const hasPostsOnLostChannels = computed(
+    () => attention.value.posts_on_lost_channels.posts > 0,
+);
 
 const attentionSignals = computed((): boolean[] => [
     filled(attention.value.networks),
@@ -68,15 +72,18 @@ const overdueLabel = computed(
 );
 
 const stuckLabel = computed(
-    (): string => `${countLabel(attention.value.stuck_posts, 'post', 'posts')} stuck publishing or retrying`,
+    (): string =>
+        `${countLabel(attention.value.stuck_posts, 'post', 'posts')} stuck publishing or retrying`,
 );
 
 const stuckDetail = computed(
-    (): string => `Publishing for over ${props.dashboard.stuck_minutes} minutes, or a retry long past due`,
+    (): string =>
+        `Publishing for over ${props.dashboard.stuck_minutes} minutes, or a retry long past due`,
 );
 
 const failedJobsLabel = computed(
-    (): string => `${countLabel(attention.value.failed_jobs, 'job', 'jobs')} failed in 24h`,
+    (): string =>
+        `${countLabel(attention.value.failed_jobs, 'job', 'jobs')} failed in 24h`,
 );
 
 const networkDetail = (network: FailingNetwork): string =>
@@ -101,16 +108,15 @@ const postsOnLostChannelsDetail = computed(
 const quotaUrl = (alert: QuotaAlert): string =>
     quotasIndex.url({ query: { tab: alert.source } });
 
-const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard.last_24h));
+const last24hStats = computed((): AdminStat[] =>
+    publishingStats(props.dashboard.last_24h),
+);
 </script>
 
 <template>
     <Head title="Admin" />
 
-    <AdminLayout
-        title="Dashboard"
-        description="How TryPost is doing right now."
-    >
+    <AdminLayout title="Dashboard" description="How GarvIQ is doing right now.">
         <div class="flex flex-col gap-6" data-testid="admin-dashboard">
             <AnalyticsSection title="Needs attention" flush>
                 <p
@@ -121,7 +127,10 @@ const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard
                     <IconCircleCheckFilled class="size-5 text-success-text" />
                     Nothing needs attention right now.
                 </p>
-                <ul v-else class="divide-y divide-border border-t border-border">
+                <ul
+                    v-else
+                    class="divide-y divide-border border-t border-border"
+                >
                     <AttentionRow
                         v-if="hasOverduePosts"
                         :title="overdueLabel"
@@ -164,7 +173,10 @@ const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard
                         :test-id="`admin-attention-network-${network.platform}`"
                     >
                         <template #icon>
-                            <PlatformLogo :platform="network.platform" size="xs" />
+                            <PlatformLogo
+                                :platform="network.platform"
+                                size="xs"
+                            />
                         </template>
                     </AttentionRow>
                     <AttentionRow
@@ -177,7 +189,10 @@ const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard
                         :test-id="`admin-attention-lost-${channels.network}`"
                     >
                         <template #icon>
-                            <PlatformLogo :platform="channels.network" size="xs" />
+                            <PlatformLogo
+                                :platform="channels.network"
+                                size="xs"
+                            />
                         </template>
                     </AttentionRow>
                     <AttentionRow
@@ -204,7 +219,10 @@ const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard
 
             <AnalyticsSection title="Last 24 hours" flush>
                 <template #actions>
-                    <SectionHeaderLink :href="postsIndex.url()" label="Publishing" />
+                    <SectionHeaderLink
+                        :href="postsIndex.url()"
+                        label="Publishing"
+                    />
                 </template>
                 <StatGrid :stats="last24hStats" />
             </AnalyticsSection>

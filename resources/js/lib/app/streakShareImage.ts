@@ -2,7 +2,7 @@
  * The image a posting streak shares: the streak popover's band art (violet,
  * a light blob, a darker wedge and white and dark confetti) as the whole
  * background, with translucent tiles over it, the number in the largest one,
- * the unit and a line under it, signed with the TryPost logo. Drawn on a
+ * the unit and a line under it, signed with the GarvIQ logo. Drawn on a
  * canvas like the Insights share cards.
  */
 
@@ -22,13 +22,13 @@ const SIZE = { width: 1080, height: 1350 };
 
 /** The popover band's colors, as Tailwind draws them. */
 const COLORS = {
-    ground: '#ede9fe',
-    blob: '#f5f3ff',
-    wedge: '#c4b5fd',
+    ground: '#e9f0fb',
+    blob: '#f2f7ff',
+    wedge: '#adc6f2',
     tile: 'rgba(255, 255, 255, 0.55)',
-    ink: '#1f1633',
-    muted: '#4c4466',
-    dots: { light: '#a78bfa', white: '#ffffff', dark: '#2e1065' },
+    ink: '#0e1f3d',
+    muted: '#4c5a70',
+    dots: { light: '#d9a11e', white: '#ffffff', dark: '#24467a' },
 };
 
 /** The confetti over the background: left, top and diameter of each dot. */
@@ -205,14 +205,14 @@ const paintSignature = (context: CanvasRenderingContext2D): void => {
 
     context.font = font;
 
-    const width = logo + 16 + context.measureText('TryPost').width;
+    const width = logo + 16 + context.measureText('GarvIQ').width;
     const left = (SIZE.width - width) / 2;
     const centre = SIZE.height - 150;
 
     paintLogo(context, { x: left, y: centre - logo / 2 }, logo);
     writeText(
         context,
-        'TryPost',
+        'GarvIQ',
         { x: left + logo + 16, y: centre + 2 },
         {
             font,
@@ -227,7 +227,7 @@ export const streakShareFile = async (
     weeks: number,
     texts: { number: string; unit: string; tagline: string },
 ): Promise<File> => {
-    await loadFonts(`${texts.number} ${texts.unit} ${texts.tagline} TryPost`);
+    await loadFonts(`${texts.number} ${texts.unit} ${texts.tagline} GarvIQ`);
 
     const canvas = document.createElement('canvas');
 

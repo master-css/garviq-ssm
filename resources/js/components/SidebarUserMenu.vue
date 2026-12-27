@@ -4,6 +4,7 @@ import { IconAlertTriangle } from '@tabler/icons-vue';
 import { computed, ref } from 'vue';
 
 import SidebarCollapseToggle from '@/components/app/SidebarCollapseToggle.vue';
+import ThemeToggle from '@/components/app/ThemeToggle.vue';
 import WorkspaceMenuContent from '@/components/app/WorkspaceMenuContent.vue';
 import WorkspaceUpgradeDialog from '@/components/app/workspaces/WorkspaceUpgradeDialog.vue';
 import { Avatar } from '@/components/ui/avatar';
@@ -37,9 +38,7 @@ const subscriptionPastDue = computed<boolean>(() =>
 );
 
 const { canCreateWorkspace } = useWorkspaceAbilities();
-const { createOrUpgrade } = useWorkspaceLimit(
-    () => workspaces.value.length,
-);
+const { createOrUpgrade } = useWorkspaceLimit(() => workspaces.value.length);
 
 const workspaceUpgradeDialogOpen = ref(false);
 
@@ -90,7 +89,7 @@ const handleCreateWorkspace = (): void => {
                 <DropdownMenuTrigger as-child>
                     <button
                         type="button"
-                        class="-ms-1.5 flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg py-1 ps-2 pe-0 text-start outline-hidden transition-control hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:ms-0 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:py-0 group-data-[collapsible=icon]:ps-0"
+                        class="-ms-1.5 flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg py-1 ps-2 pe-0 text-start outline-hidden transition-control group-data-[collapsible=icon]:ms-0 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:py-0 group-data-[collapsible=icon]:ps-0 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent"
                         data-test="sidebar-menu-button"
                         data-testid="sidebar-workspace-menu"
                     >
@@ -135,6 +134,7 @@ const handleCreateWorkspace = (): void => {
                     />
                 </DropdownMenuContent>
             </DropdownMenu>
+            <ThemeToggle />
             <SidebarCollapseToggle />
         </div>
         <WorkspaceUpgradeDialog v-model:open="workspaceUpgradeDialogOpen" />

@@ -146,7 +146,7 @@ class Account extends Model
 
     /**
      * The aggregates the lifecycle stage is resolved from: whether any channel
-     * exists, whatever its status, and the first and last posts TryPost published.
+     * exists, whatever its status, and the first and last posts GarvIQ published.
      */
     public function scopeWithLifecycleActivity(Builder $query): Builder
     {

@@ -37,7 +37,7 @@ use Throwable;
 class ImportExternalPosts
 {
     /**
-     * Networks whose publish response can leave a TryPost post on an id the
+     * Networks whose publish response can leave a GarvIQ post on an id the
      * network never reports back: an Instagram container id, a TikTok publish_id.
      */
     private const array PROVISIONAL_ID_PLATFORMS = [Platform::Instagram, Platform::InstagramFacebook, Platform::TikTok];
@@ -45,7 +45,7 @@ class ImportExternalPosts
     private const int MIN_TRUNCATED_MATCH_LENGTH = 20;
 
     /**
-     * How far from the TryPost post a Facebook Page post carrying its video or
+     * How far from the GarvIQ post a Facebook Page post carrying its video or
      * photo may be published and still be its own (production: under 4 minutes).
      */
     private const int OWN_PAGE_POST_WINDOW_MINUTES = 120;
@@ -154,7 +154,7 @@ class ImportExternalPosts
     }
 
     /**
-     * A Page post carrying a TryPost post's media, published within its window,
+     * A Page post carrying a GarvIQ post's media, published within its window,
      * that was not taken for the post's own (another Page post there shares the
      * media, or the tracked publication could not take the merge): left out of
      * the import, reported once a day. A Page post sharing the media later is
@@ -169,14 +169,14 @@ class ImportExternalPosts
             return;
         }
 
-        Log::warning('Facebook Page post carrying a TryPost media was left unlinked.', [
+        Log::warning('Facebook Page post carrying a GarvIQ media was left unlinked.', [
             'analytics_publication_id' => $publication->id,
             'post_id' => $post->id,
         ]);
     }
 
     /**
-     * A publication of a post TryPost published is linked to it. One matched
+     * A publication of a post GarvIQ published is linked to it. One matched
      * only through the Facebook video or photo it carries is linked only when it
      * is that post's own Page post (isOwnPagePost). When a Facebook post is
      * already tracked under its own id, the publication is merged into the
@@ -200,7 +200,7 @@ class ImportExternalPosts
     }
 
     /**
-     * The Page post TryPost created when it published a Facebook video or photo:
+     * The Page post GarvIQ created when it published a Facebook video or photo:
      * published within OWN_PAGE_POST_WINDOW_MINUTES of the post, and the only
      * available publication of the channel carrying that media in that window
      * (a Page post deleted on the network no longer counts). Any doubt leaves
@@ -229,7 +229,7 @@ class ImportExternalPosts
     }
 
     /**
-     * The times a TryPost post's own Page post may carry: OWN_PAGE_POST_WINDOW_MINUTES
+     * The times a GarvIQ post's own Page post may carry: OWN_PAGE_POST_WINDOW_MINUTES
      * around its publication, placed as tryPost() places it.
      *
      * @return array{0: CarbonInterface, 1: CarbonInterface}
@@ -245,7 +245,7 @@ class ImportExternalPosts
     }
 
     /**
-     * The post TryPost published under the publication's own id, else under the
+     * The post GarvIQ published under the publication's own id, else under the
      * Facebook video or photo it carries.
      */
     private static function tryPostTarget(SocialAccount $account, AnalyticsPublication $publication): ?Post
@@ -267,7 +267,7 @@ class ImportExternalPosts
     }
 
     /**
-     * A reply TryPost chained under its own post, or a segment of a thread
+     * A reply GarvIQ chained under its own post, or a segment of a thread
      * that stopped midway and is still waiting for its retry.
      */
     private static function isTryPostThreadSegment(SocialAccount $account, AnalyticsPublication $publication): bool
@@ -283,7 +283,7 @@ class ImportExternalPosts
     }
 
     /**
-     * A post TryPost published can still carry an id the network never reports
+     * A post GarvIQ published can still carry an id the network never reports
      * back (an Instagram container id, a TikTok publish_id). The one sent post
      * from this channel with the same text near the same time is that
      * publication: it takes over the remote id instead of a duplicate import.
@@ -389,7 +389,7 @@ class ImportExternalPosts
     }
 
     /**
-     * Instagram reports a feed video TryPost published as a reel, so feed and
+     * Instagram reports a feed video GarvIQ published as a reel, so feed and
      * reel stand in for each other; a story only ever matches a story.
      * TikTok's video/list also returns photo posts without a media type.
      *

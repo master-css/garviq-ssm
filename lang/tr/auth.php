@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Destekle iletişime geç',
 
     'flash' => [
-        'welcome' => 'TryPost\'a hoş geldiniz!',
-        'welcome_trial' => 'TryPost\'a hoş geldiniz! Deneme süreniz başladı.',
+        'welcome' => 'GarvIQ\'a hoş geldiniz!',
+        'welcome_trial' => 'GarvIQ\'a hoş geldiniz! Deneme süreniz başladı.',
     ],
 
     'legal' => 'Devam ederek <a href=":terms_url" target="_blank">Hizmet Şartları</a> ve <a href=":privacy_url" target="_blank">Gizlilik Politikası</a>\'nı kabul etmiş olursunuz.',
@@ -39,7 +39,7 @@ return [
         ],
         'diego' => [
             'role' => 'CEO, Globalfy.com',
-            'quote' => 'TryPost\'un ne kadar kolay olduğunu seviyorum. Gönderiyi doğrudan Claude içinde hazırlayıp MCP ile yayımlıyor ve ileri bir tarihe planlıyorum. Kurulumu beş dakika sürdü.',
+            'quote' => 'GarvIQ\'un ne kadar kolay olduğunu seviyorum. Gönderiyi doğrudan Claude içinde hazırlayıp MCP ile yayımlıyor ve ileri bir tarihe planlıyorum. Kurulumu beş dakika sürdü.',
         ],
         'luiz' => [
             'role' => 'İçerik üreticisi',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub\'dan e-postanız alınamadı. GitHub e-postanızı herkese açık yapın veya e-posta iznini verin, ardından tekrar deneyin.',
 
     'login' => [
-        'title' => 'TryPost\'a giriş yapın',
+        'title' => 'GarvIQ\'a giriş yapın',
         'page_title' => 'Giriş yap',
         'email' => 'E-posta adresi',
         'password' => 'Parola',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'TryPost hesabı oluşturun',
+        'title' => 'GarvIQ hesabı oluşturun',
         'page_title' => 'Kayıt ol',
         'name' => 'Ad',
         'name_placeholder' => 'Ad soyad',

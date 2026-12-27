@@ -103,7 +103,7 @@ const previousStep = computed(() =>
                 >
                     <IconArrowLeft class="size-4 rtl:rotate-180" />
                 </Link>
-                <AppLogo class="text-[24px] max-sm:[&>span]:hidden" />
+                <AppLogo class="text-[24px] max-sm:text-[14px]" />
             </div>
 
             <Teleport

@@ -21,7 +21,7 @@ final class YouTubeCover
 {
     public const string WARNING = 'youtube_thumbnail_warning';
 
-    /** A YouTube video TryPost published with an image picked as its cover, waiting for its cover. */
+    /** A YouTube video GarvIQ published with an image picked as its cover, waiting for its cover. */
     public static function isAwaitedBy(Post $post): bool
     {
         return $post->platform === Platform::YouTube

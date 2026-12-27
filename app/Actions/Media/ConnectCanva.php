@@ -14,7 +14,7 @@ class ConnectCanva
     /**
      * Remember the user's Canva sign-in and the Canva user and team it
      * belongs to, replacing an earlier one. There is no disconnect: revoking
-     * TryPost inside Canva is the way out.
+     * GarvIQ inside Canva is the way out.
      *
      * @param  array{user_id: string, team_id: string}  $canvaUser
      */

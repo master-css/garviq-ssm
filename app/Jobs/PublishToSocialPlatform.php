@@ -305,7 +305,7 @@ class PublishToSocialPlatform implements ShouldBeUnique, ShouldQueue
      * save runs, and fail without calling the network. A resume of a publish
      * already accepted by the provider (Instagram or Threads container, TikTok
      * publish id, Pinterest upload) is not rechecked: its media is already on
-     * the network. Neither is a target scheduled before TryPost 2.0
+     * the network. Neither is a target scheduled before GarvIQ 2.0
      * (`scheduled_before_media_checks`), which publishes its media as the
      * pre-2.0 publishers did.
      */
@@ -451,7 +451,7 @@ class PublishToSocialPlatform implements ShouldBeUnique, ShouldQueue
     }
 
     /**
-     * Before TryPost 2.0 a status poll counted on `retry_count` and stored
+     * Before GarvIQ 2.0 a status poll counted on `retry_count` and stored
      * `max_retries`, with no `processing_retry_count`. That count belongs to
      * the poll budget, so the outage count of such a row starts over.
      *
