@@ -280,7 +280,7 @@ test('a merged facebook video stays one publication when it syncs and is discove
     $account = SocialAccount::factory()->facebook()->create();
     $tryPost = Post::factory()->forAccount($account)->facebookReel()->published()->create([
         'platform_post_id' => 'video-9',
-        'content' => 'The caption written in TryPost',
+        'content' => 'The caption written in GarvIQ',
     ]);
     $tracked = app(SyncTryPostPublicationAction::class)->handle($tryPost);
     $discovered = new DiscoveredPublication(
@@ -385,9 +385,9 @@ test('an ambiguous page post is reported once a day, and a later share is not', 
     ImportExternalPosts::execute($account);
 
     $reported = fn (AnalyticsPublication $publication): Closure => fn (array $context): bool => $context['analytics_publication_id'] === $publication->id;
-    Log::shouldHaveReceived('warning')->with('Facebook Page post carrying a TryPost media was left unlinked.', Mockery::on($reported($first)))->once();
-    Log::shouldHaveReceived('warning')->with('Facebook Page post carrying a TryPost media was left unlinked.', Mockery::on($reported($second)))->once();
-    Log::shouldNotHaveReceived('warning', ['Facebook Page post carrying a TryPost media was left unlinked.', Mockery::on($reported($share))]);
+    Log::shouldHaveReceived('warning')->with('Facebook Page post carrying a GarvIQ media was left unlinked.', Mockery::on($reported($first)))->once();
+    Log::shouldHaveReceived('warning')->with('Facebook Page post carrying a GarvIQ media was left unlinked.', Mockery::on($reported($second)))->once();
+    Log::shouldNotHaveReceived('warning', ['Facebook Page post carrying a GarvIQ media was left unlinked.', Mockery::on($reported($share))]);
 });
 
 test('a facebook page post published long after the trypost post is not its own', function (bool $tracked) {

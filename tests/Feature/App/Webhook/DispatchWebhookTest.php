@@ -191,8 +191,8 @@ test('dispatch webhook job sends the published post payload as data', function (
     ]);
     $post = Post::factory()->forAccount($account, ContentType::LinkedInPost)->published()->createQuietly([
         'user_id' => $this->user->id,
-        'meta' => ['document_title' => 'TryPost launch deck'],
-        'content' => '<p>Launch day. TryPost is live.</p>',
+        'meta' => ['document_title' => 'GarvIQ launch deck'],
+        'content' => '<p>Launch day. GarvIQ is live.</p>',
         'created_via' => CreatedVia::Web,
         'media' => [
             [
@@ -239,7 +239,7 @@ test('dispatch webhook job sends the published post payload as data', function (
             && data_get($body, 'data.platform') === Platform::LinkedIn->value
             && data_get($body, 'data.social_account_id') === $account->id
             && data_get($body, 'data.publish_status') === PublishStatus::Published->value
-            && data_get($body, 'data.meta.document_title') === 'TryPost launch deck'
+            && data_get($body, 'data.meta.document_title') === 'GarvIQ launch deck'
             && ! array_key_exists('platforms', data_get($body, 'data', []))
             && ! array_key_exists('error_context', data_get($body, 'data', []))
             && ! array_key_exists('access_token', data_get($body, 'data.social_account', []));

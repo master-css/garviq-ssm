@@ -146,7 +146,7 @@ test('workspace report keeps accounts separate and aggregates only latest normal
     expect($performanceKeys)->toContain($instagramA->id, $instagramB->id, $x->id);
 });
 
-test('top posts include the source post id for TryPost publications', function () {
+test('top posts include the source post id for GarvIQ publications', function () {
     $workspace = Workspace::factory()->create();
     $account = analyticsReportAccount($workspace, Platform::Instagram);
     $post = Post::factory()->forAccount($account)->published()->create();

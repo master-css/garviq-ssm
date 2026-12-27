@@ -165,7 +165,7 @@ test('the owner adds funds through a Stripe Checkout for the exact dollars', fun
     ];
 
     expect(data_get($session, 'params.payment_method_types'))->toBe(['card'])
-        ->and(data_get($session, 'params.line_items.0.price_data.product_data.name'))->toBe('TryPost balance: US$ 25.00')
+        ->and(data_get($session, 'params.line_items.0.price_data.product_data.name'))->toBe('GarvIQ balance: US$ 25.00')
         ->and(stripeFxQuoteRequests())->toBeEmpty();
     expect(data_get($session, 'params.metadata'))->toEqual($metadata)
         ->and(data_get($session, 'params.payment_intent_data.metadata'))->toEqual($metadata);
@@ -194,7 +194,7 @@ test('an account billed in reais pays its dollars of credit in reais at Stripe\'
     expect(data_get($session, 'params.currency'))->toBe('brl')
         ->and(data_get($session, 'params.line_items.0.price_data.currency'))->toBe('brl')
         ->and(data_get($session, 'params.line_items.0.price_data.unit_amount'))->toBe(13_581)
-        ->and(data_get($session, 'params.line_items.0.price_data.product_data.name'))->toBe('TryPost balance: US$ 25.00')
+        ->and(data_get($session, 'params.line_items.0.price_data.product_data.name'))->toBe('GarvIQ balance: US$ 25.00')
         ->and(data_get($session, 'params.metadata'))->toEqual($metadata)
         ->and(data_get($session, 'params.payment_intent_data.metadata'))->toEqual($metadata)
         ->and(data_get($quote, 'method'))->toBe('post')
@@ -382,7 +382,7 @@ test('a paid top-up gets a paid Stripe invoice for its payment, issued once per 
             'metadata' => walletMetadata($this->wallet),
         ])
         ->and($requests->get(0)['headers'])->toContain('Idempotency-Key: wallet-top-up-invoice:pi_wallet')
-        ->and($requests->get(2)['params'])->toMatchArray(['invoice' => 'in_wallet', 'amount' => 2500, 'currency' => 'usd', 'description' => 'TryPost balance: US$ 25.00'])
+        ->and($requests->get(2)['params'])->toMatchArray(['invoice' => 'in_wallet', 'amount' => 2500, 'currency' => 'usd', 'description' => 'GarvIQ balance: US$ 25.00'])
         ->and($requests->get(2)['headers'])->toContain('Idempotency-Key: wallet-top-up-invoice-item:pi_wallet')
         ->and($requests->get(4)['params'])->toBe(['payment_intent' => 'pi_wallet']);
 });
@@ -412,7 +412,7 @@ test('a top-up invoice is described in the owner\'s language', function () {
 
     $item = collect($stripe->invoiceRequests())->firstWhere('path', 'v1/invoiceitems');
 
-    expect(data_get($item, 'params.description'))->toBe('Saldo TryPost: US$ 25,00');
+    expect(data_get($item, 'params.description'))->toBe('Saldo GarvIQ: US$ 25,00');
 });
 
 test('a top-up whose invoice cannot be queued keeps its credit', function () {
@@ -476,7 +476,7 @@ test('a top-up paid in reais is invoiced in reais for what the card was charged'
     $requests = collect($stripe->invoiceRequests());
 
     expect($requests->get(0)['params'])->toMatchArray(['currency' => 'brl', 'metadata' => brlWalletMetadata($this->wallet)])
-        ->and($requests->get(2)['params'])->toMatchArray(['invoice' => 'in_wallet', 'amount' => 13_581, 'currency' => 'brl', 'description' => 'TryPost balance: US$ 25.00'])
+        ->and($requests->get(2)['params'])->toMatchArray(['invoice' => 'in_wallet', 'amount' => 13_581, 'currency' => 'brl', 'description' => 'GarvIQ balance: US$ 25.00'])
         ->and($stripe->invoiceStatus)->toBe('paid');
 });
 

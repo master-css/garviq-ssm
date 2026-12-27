@@ -162,6 +162,43 @@ test('switching theme in the sidebar applies it in place and saves it', function
         ->assertNoJavaScriptErrors();
 });
 
+test('the sidebar theme button toggles the theme and follows the user menu', function () {
+    $user = User::factory()->create(['theme' => Theme::Light]);
+    $workspace = Workspace::factory()->create([
+        'account_id' => $user->account_id,
+        'user_id' => $user->id,
+    ]);
+    $workspace->members()->attach($user->id, membershipPivot('admin'));
+    $user->update(['current_workspace_id' => $workspace->id]);
+
+    $this->actingAs($user);
+
+    $page = visit(route('app.calendar'));
+    waitFor($page, '@theme-toggle');
+
+    $darkLabel = __('settings.preferences.theme.dark', [], 'en');
+    $lightLabel = __('settings.preferences.theme.light', [], 'en');
+
+    expect($page->script('document.documentElement.classList.contains("dark")'))->toBeFalse()
+        ->and($page->script('document.querySelector(\'[data-testid="theme-toggle"]\').getAttribute("aria-label")'))->toBe($darkLabel);
+
+    $page->click('@theme-toggle');
+
+    expect($page->script('document.documentElement.classList.contains("dark")'))->toBeTrue();
+
+    waitForDatabase($page, fn () => $user->refresh()->theme === Theme::Dark);
+    waitForState($page, '[data-testid="theme-toggle"]', 'element.getAttribute("aria-label") === '.json_encode($lightLabel));
+
+    openSidebarSubmenu($page, '@sidebar-theme-trigger', '@sidebar-theme-light');
+    $page->click('@sidebar-theme-light');
+    waitForGone($page, '@sidebar-theme-trigger');
+
+    waitForDatabase($page, fn () => $user->refresh()->theme === Theme::Light);
+    waitForState($page, '[data-testid="theme-toggle"]', 'element.getAttribute("aria-label") === '.json_encode($darkLabel));
+
+    $page->assertNoJavaScriptErrors();
+});
+
 test('the user menu has a help and support submenu with the support links', function (bool $selfHosted) {
     config(['trypost.self_hosted' => $selfHosted]);
     $user = User::factory()->create();

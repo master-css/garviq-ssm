@@ -376,7 +376,7 @@ abstract class AbstractLinkedInPublisher
 
     /**
      * The commentary as plain `little` text: every reserved character escaped
-     * with a backslash, hashtags excepted. TryPost sends no mentions or
+     * with a backslash, hashtags excepted. GarvIQ sends no mentions or
      * templates, so an `@` or `{` the person typed is always text.
      */
     private function toLittleText(string $content): string

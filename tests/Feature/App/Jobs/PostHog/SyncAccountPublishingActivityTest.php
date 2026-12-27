@@ -221,6 +221,6 @@ test('an imported network post never becomes the account latest publication', fu
 
     (new SyncAccountPublishingActivity((string) $this->account->id))->handle($postHog);
 })->with([
-    'older TryPost post' => [true],
-    'no TryPost post' => [false],
+    'older GarvIQ post' => [true],
+    'no GarvIQ post' => [false],
 ]);

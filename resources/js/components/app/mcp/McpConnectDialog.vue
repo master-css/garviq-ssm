@@ -24,7 +24,7 @@ const open = defineModel<boolean>('open', { default: false });
 
 /**
  * What to do in each client once its connector page is open. ChatGPT lists
- * TryPost in its app store, so there is nothing to paste there.
+ * GarvIQ in its app store, so there is nothing to paste there.
  */
 const STEPS: Record<McpClientId, string[]> = {
     claude: ['paste', 'add', 'login'],

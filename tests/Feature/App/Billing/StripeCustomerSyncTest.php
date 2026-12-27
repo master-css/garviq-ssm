@@ -76,7 +76,7 @@ test('the owner answering where they found us syncs the stripe customer', functi
         ]);
 });
 
-test('the sync only sends what TryPost owns on the stripe customer', function () {
+test('the sync only sends what GarvIQ owns on the stripe customer', function () {
     [, $owner] = stripeCustomerOwner('cus_existing');
     $client = fakeStripeCustomerSyncClient();
 

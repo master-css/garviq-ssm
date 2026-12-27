@@ -40,14 +40,14 @@ const readSidebarOpen = (): boolean => {
         return true;
     }
 
-    return !document.cookie.split('; ').includes(`${SIDEBAR_COOKIE_NAME}=false`);
+    return !document.cookie
+        .split('; ')
+        .includes(`${SIDEBAR_COOKIE_NAME}=false`);
 };
 
 const isCompactViewport = useBelowBreakpoint('lg');
 const sidebarOpen = ref(
-    isCompactViewport.value
-        ? (compactSidebarOpen ?? false)
-        : readSidebarOpen(),
+    isCompactViewport.value ? (compactSidebarOpen ?? false) : readSidebarOpen(),
 );
 
 watch(sidebarOpen, (isOpen) => {
@@ -68,12 +68,12 @@ watch(isCompactViewport, (isCompact) => {
             <AppSidebar />
         </slot>
         <SidebarInset
-            class="min-w-0 overflow-hidden max-md:bg-sidebar md:my-2 md:me-2 md:rounded-xl md:border md:border-border md:bg-card"
+            class="min-w-0 overflow-hidden max-md:bg-sidebar md:my-2 md:me-2 md:rounded-xl md:border md:border-border md:bg-card md:shadow-sm"
             data-testid="app-content-shell"
         >
             <ImpersonationBanner />
             <div
-                class="flex h-14 shrink-0 items-center gap-2 px-4 md:hidden"
+                class="flex h-14 shrink-0 items-center gap-2 bg-card px-4 md:hidden"
                 data-testid="app-mobile-bar"
             >
                 <SidebarTrigger

@@ -72,7 +72,7 @@ test('a post without an analytics publication takes its video back from the copy
         ->and(AnalyticsPublication::query()->whereKey($video->id)->exists())->toBeFalse();
 });
 
-test('a post without an analytics publication is refused a video another TryPost post holds', function () {
+test('a post without an analytics publication is refused a video another GarvIQ post holds', function () {
     $account = SocialAccount::factory()->tiktok()->create(['username' => 'tiktoker']);
     $post = tiktokPostAwaitingVideo($account);
     app(SyncTryPostPublication::class)->handle(tiktokPostAwaitingVideo($account, '7694860629638940686'));
@@ -94,7 +94,7 @@ test('a channel without a username keeps the post url it had', function () {
         ->platform_url->toBe('https://www.tiktok.com/@tiktoker');
 });
 
-test('a video held by another TryPost post is refused and nothing is written', function () {
+test('a video held by another GarvIQ post is refused and nothing is written', function () {
     $account = SocialAccount::factory()->tiktok()->create(['username' => 'tiktoker']);
     $post = tiktokPostAwaitingVideo($account);
     $publication = app(SyncTryPostPublication::class)->handle($post);

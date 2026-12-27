@@ -1,4 +1,4 @@
-/** G2 reviews of TryPost, shown on the auth screens and the Welcome plan step. */
+/** G2 reviews of GarvIQ, shown on the auth screens and the Welcome plan step. */
 export interface Review {
     key: string;
     name: string;

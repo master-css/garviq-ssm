@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * A network publication with its latest metrics, for one that has no TryPost
+ * A network publication with its latest metrics, for one that has no GarvIQ
  * post to show (see ReadPublicationAnalytics::latestForWorkspacePublication).
  */
 class PublicationDetailResource extends JsonResource

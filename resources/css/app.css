@@ -10,73 +10,89 @@
 
 :root,
 [data-light-theme] {
-    --background: #ffffff;
-    --foreground: #292928;
-    --card: #ffffff;
-    --card-foreground: #292928;
-    --popover: #ffffff;
-    --popover-foreground: #292928;
-    --tooltip: #292928;
-    --tooltip-foreground: #ffffff;
-    --primary: #ddd6fe;
-    --primary-foreground: #292928;
-    --primary-hover: #c4b5fd;
-    --primary-strong: #6d28d9;
-    --primary-strong-foreground: #ffffff;
-    --primary-subtle: #ede9fe;
-    --primary-selected: #8b5cf633;
-    --secondary: #eae8e5;
-    --secondary-foreground: #292928;
-    --muted: #f7f6f3;
-    --muted-foreground: #5a5a59;
-    --subtle-foreground: #6f6e6c;
-    --accent: #f3f2f0;
-    --accent-foreground: #292928;
-    --destructive: #c02e1c;
+    /* GarvIQ brand palette: navy, gold, ivory, royal and the brand scale. */
+    --brand-navy: #0e1f3d;
+    --brand-gold: #d9a11e;
+    --brand-ivory: #faf8f3;
+    --brand-royal: #24467a;
+    --brand-25: #f2f7ff;
+    --brand-50: #e6efff;
+    --brand-100: #d4e1fb;
+    --brand-200: #adc6f2;
+    --brand-300: #7fa2e3;
+    --brand-400: #567dd0;
+    --brand-500: #3a5cb0;
+    --brand-600: #24467a;
+    --brand-700: #1b3760;
+    --brand-800: #142a4a;
+    --brand-900: #262e89;
+    --background: #faf8f3;
+    --foreground: #0e1f3d;
+    --card: #fffdf9;
+    --card-foreground: #0e1f3d;
+    --popover: #fffdf9;
+    --popover-foreground: #0e1f3d;
+    --tooltip: #0e1f3d;
+    --tooltip-foreground: #faf8f3;
+    --primary: #f4e4b8;
+    --primary-foreground: #3a2b05;
+    --primary-hover: #ebcf8a;
+    --primary-strong: #24467a;
+    --primary-strong-foreground: #faf8f3;
+    --primary-subtle: #e9f0fb;
+    --primary-selected: #24467a2e;
+    --secondary: #ece6d8;
+    --secondary-foreground: #0e1f3d;
+    --muted: #f3efe5;
+    --muted-foreground: #4c5a70;
+    --subtle-foreground: #647083;
+    --accent: #f1ecdf;
+    --accent-foreground: #0e1f3d;
+    --destructive: #b42318;
     --destructive-foreground: #ffffff;
-    --destructive-text: #7f0f00;
-    --critical: #ffb2a8;
-    --critical-hover: #ff8575;
-    --critical-subtle: #ffdbd6;
-    --success: #4e975b;
-    --success-subtle: #d9f1d1;
-    --success-text: #337046;
-    --error: #c02e1c;
-    --warning: #d97706;
-    --info: #2563eb;
-    --info-subtle: #def0ff;
-    --info-text: #004781;
-    --border: #eae8e5;
-    --border-strong: #dedcd9;
-    --input: #8c8b88;
-    --ring: #7c3aed;
-    --primary-text: #6d28d9;
-    --primary-text-hover: #5b21b6;
-    --rating: #b45309;
-    --chart-1: #4c1d95;
-    --chart-2: #6d28d9;
-    --chart-3: #7c3aed;
-    --chart-4: #a78bfa;
-    --chart-5: #ddd6fe;
-    --series-1: #7c3aed;
-    --series-2: #eb6834;
-    --series-3: #1baf7a;
-    --series-4: #eda100;
-    --series-5: #e87ba4;
-    --series-6: #008300;
-    --series-7: #2a78d6;
-    --series-8: #e34948;
-    --series-9: #0891b2;
-    --series-10: #a16207;
-    --sidebar: #f7f6f3;
-    --sidebar-foreground: #292928;
-    --sidebar-primary: #ddd6fe;
-    --sidebar-primary-foreground: #292928;
-    --sidebar-accent: #eae8e5;
-    --sidebar-accent-foreground: #292928;
-    --sidebar-action-hover: rgb(51 34 0 / 0.06);
-    --sidebar-border: #eae8e5;
-    --sidebar-ring: #7c3aed;
+    --destructive-text: #8a1c11;
+    --critical: #f6b3a6;
+    --critical-hover: #ee9382;
+    --critical-subtle: #fbe0d9;
+    --success: #3f8a5b;
+    --success-subtle: #dcefe2;
+    --success-text: #2b6a44;
+    --error: #b42318;
+    --warning: #c98a12;
+    --info: #24467a;
+    --info-subtle: #e3ecf9;
+    --info-text: #1b3864;
+    --border: #e4dfd2;
+    --border-strong: #d3ccba;
+    --input: #7d8798;
+    --ring: #d9a11e;
+    --primary-text: #24467a;
+    --primary-text-hover: #162d55;
+    --rating: #b07c0c;
+    --chart-1: #0e1f3d;
+    --chart-2: #24467a;
+    --chart-3: #3c61ad;
+    --chart-4: #d9a11e;
+    --chart-5: #ebcf8a;
+    --series-1: #24467a;
+    --series-2: #d9a11e;
+    --series-3: #1f8a70;
+    --series-4: #c4661f;
+    --series-5: #b04a7a;
+    --series-6: #2e7d32;
+    --series-7: #2a6fd6;
+    --series-8: #c0392b;
+    --series-9: #0e8fa0;
+    --series-10: #7a5c12;
+    --sidebar: #0e1f3d;
+    --sidebar-foreground: #f5f1e6;
+    --sidebar-primary: #d9a11e;
+    --sidebar-primary-foreground: #0e1f3d;
+    --sidebar-accent: #1b355c;
+    --sidebar-accent-foreground: #faf8f3;
+    --sidebar-action-hover: rgb(255 255 255 / 0.1);
+    --sidebar-border: #1e3353;
+    --sidebar-ring: #d9a11e;
     --font-sans:
         'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
@@ -92,95 +108,95 @@
     --font-display: var(--font-heading);
     --font-logo: 'Roboto Slab', ui-serif, Georgia, serif;
     --radius: 0.5rem;
-    --shadow-2xs: 0 1px 2px #0000000a;
-    --shadow-xs: 0 1px 2px #0000000f;
-    --shadow-sm: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
-    --shadow: 0 1px 2px #0000000f, 0 1px 3px #0000001a;
+    --shadow-2xs: 0 1px 2px #0e1f3d0a;
+    --shadow-xs: 0 1px 2px #0e1f3d0f;
+    --shadow-sm: 0 1px 2px #0e1f3d0f, 0 1px 3px #0e1f3d1a;
+    --shadow: 0 1px 2px #0e1f3d0f, 0 1px 3px #0e1f3d1a;
     --shadow-md:
-        0 0 1px 1px #331f0017, 0 4px 8px -4px #2e1c001f,
-        0 16px 24px -8px #2e1c001f;
+        0 0 1px 1px #0e1f3d14, 0 4px 8px -4px #0e1f3d1f,
+        0 16px 24px -8px #0e1f3d1f;
     --shadow-lg:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
+        0 0 0 1px #0e1f3d14, 0 1px 1px #0e1f3d05, 0 4px 8px -4px #0e1f3d0a,
+        0 16px 24px -8px #0e1f3d0f;
     --shadow-xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
+        0 0 0 1px #0e1f3d14, 0 1px 1px #0e1f3d05, 0 4px 8px -4px #0e1f3d0a,
+        0 16px 24px -8px #0e1f3d12;
     --shadow-2xl:
-        0 0 0 1px #00000014, 0 1px 1px #00000005, 0 4px 8px -4px #0000000a,
-        0 16px 24px -8px #0000000f;
+        0 0 0 1px #0e1f3d14, 0 1px 1px #0e1f3d05, 0 4px 8px -4px #0e1f3d0a,
+        0 16px 24px -8px #0e1f3d17;
     --tracking-normal: 0em;
     --spacing: 0.25rem;
 }
 
 .dark {
-    --background: #111111;
-    --raised: #1e1e1e;
-    --foreground: #f7f6f3;
-    --card: #191919;
-    --card-foreground: #f7f6f3;
-    --popover: #232323;
-    --popover-foreground: #f7f6f3;
-    --tooltip: #3a3a39;
-    --tooltip-foreground: #ffffff;
-    --primary: #c4b5fd;
-    --primary-foreground: #292928;
-    --primary-hover: #ddd6fe;
-    --primary-strong: #a78bfa;
-    --primary-strong-foreground: #1e1530;
-    --primary-subtle: #2e1065;
-    --primary-selected: #8b5cf633;
-    --secondary: #2e2e2e;
-    --secondary-foreground: #f7f6f3;
-    --muted: #202020;
-    --muted-foreground: #bcbab6;
-    --subtle-foreground: #8c8b88;
-    --accent: #2a2a2a;
-    --accent-foreground: #f7f6f3;
+    --background: #0a1629;
+    --raised: #0e1f3d;
+    --foreground: #f5f1e6;
+    --card: #162b4c;
+    --card-foreground: #f5f1e6;
+    --popover: #1b3459;
+    --popover-foreground: #f5f1e6;
+    --tooltip: #24467a;
+    --tooltip-foreground: #faf8f3;
+    --primary: #d9a11e;
+    --primary-foreground: #0e1f3d;
+    --primary-hover: #e8b43a;
+    --primary-strong: #d9a11e;
+    --primary-strong-foreground: #0e1f3d;
+    --primary-subtle: #1a2f55;
+    --primary-selected: #d9a11e33;
+    --secondary: #1a2c4c;
+    --secondary-foreground: #f5f1e6;
+    --muted: #11233f;
+    --muted-foreground: #a9b7cd;
+    --subtle-foreground: #7f90aa;
+    --accent: #1b3156;
+    --accent-foreground: #faf8f3;
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
     --destructive-text: #f87171;
-    --critical: #7f1d1d;
-    --critical-hover: #991b1b;
-    --critical-subtle: #2a1210;
-    --success: #74c079;
-    --success-subtle: #29493c;
-    --success-text: #b0ec9c;
+    --critical: #6b1f1b;
+    --critical-hover: #8a2a22;
+    --critical-subtle: #2b1512;
+    --success: #6fc28b;
+    --success-subtle: #1e4034;
+    --success-text: #b5e5c0;
     --error: #ef4444;
-    --warning: #d97706;
-    --info: #2563eb;
-    --info-subtle: #0c2a4a;
-    --info-text: #9fd0ff;
-    --border: #2e2e2e;
-    --border-strong: #3a3a3a;
-    --input: #6b6a68;
-    --ring: #a78bfa;
-    --primary-text: #c4b5fd;
-    --primary-text-hover: #ddd6fe;
-    --rating: #facc15;
-    --chart-1: #ddd6fe;
-    --chart-2: #c4b5fd;
-    --chart-3: #a78bfa;
-    --chart-4: #7c3aed;
-    --chart-5: #5b21b6;
-    --series-1: #9d7af5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #d55181;
-    --series-6: #008300;
-    --series-7: #3987e5;
-    --series-8: #e66767;
-    --series-9: #1f9bb8;
-    --series-10: #b07a1a;
-    --sidebar: #111111;
-    --sidebar-foreground: #f7f6f3;
-    --sidebar-primary: #c4b5fd;
-    --sidebar-primary-foreground: #292928;
-    --sidebar-accent: #2a2a2a;
-    --sidebar-accent-foreground: #f7f6f3;
+    --warning: #e0ac2b;
+    --info: #4c7bd9;
+    --info-subtle: #142b4e;
+    --info-text: #a9c8ff;
+    --border: #1e3353;
+    --border-strong: #2c4a78;
+    --input: #5c7190;
+    --ring: #e1b03a;
+    --primary-text: #e9bc52;
+    --primary-text-hover: #f5d27f;
+    --rating: #e1b03a;
+    --chart-1: #e8c56b;
+    --chart-2: #d9a11e;
+    --chart-3: #8aa9e8;
+    --chart-4: #4c72b8;
+    --chart-5: #24467a;
+    --series-1: #6c8fe0;
+    --series-2: #d9a11e;
+    --series-3: #4fc08d;
+    --series-4: #e8a33a;
+    --series-5: #e07a9e;
+    --series-6: #6abf69;
+    --series-7: #4c9be8;
+    --series-8: #e76b6b;
+    --series-9: #3bb3c8;
+    --series-10: #d4a437;
+    --sidebar: #081326;
+    --sidebar-foreground: #f5f1e6;
+    --sidebar-primary: #d9a11e;
+    --sidebar-primary-foreground: #0e1f3d;
+    --sidebar-accent: #15294a;
+    --sidebar-accent-foreground: #faf8f3;
     --sidebar-action-hover: rgb(255 255 255 / 0.08);
-    --sidebar-border: #2e2e2e;
-    --sidebar-ring: #a78bfa;
+    --sidebar-border: #1b3154;
+    --sidebar-ring: #d9a11e;
     --font-sans:
         'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
@@ -222,10 +238,25 @@
         [data-slot='drawer-content']
     ) {
     --background: var(--raised);
-    --muted: #0f0f0f;
+    --muted: #0b1a30;
 }
 
 @theme inline {
+    --color-brand-navy: var(--brand-navy);
+    --color-brand-gold: var(--brand-gold);
+    --color-brand-ivory: var(--brand-ivory);
+    --color-brand-royal: var(--brand-royal);
+    --color-brand-25: var(--brand-25);
+    --color-brand-50: var(--brand-50);
+    --color-brand-100: var(--brand-100);
+    --color-brand-200: var(--brand-200);
+    --color-brand-300: var(--brand-300);
+    --color-brand-400: var(--brand-400);
+    --color-brand-500: var(--brand-500);
+    --color-brand-600: var(--brand-600);
+    --color-brand-700: var(--brand-700);
+    --color-brand-800: var(--brand-800);
+    --color-brand-900: var(--brand-900);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -323,24 +354,24 @@
     }
 
     :where(
-            button:not(:disabled),
-            [role='button']:not([aria-disabled='true']),
-            [role='menuitem']:not([data-disabled]),
-            [role='menuitemcheckbox']:not([data-disabled]),
-            [role='menuitemradio']:not([data-disabled]),
-            [role='option']:not([data-disabled]),
-            [role='tab']:not([data-disabled]),
-            [role='switch']:not(:disabled),
-            [role='checkbox']:not(:disabled),
-            [role='radio']:not(:disabled),
-            [role='combobox']:not(:disabled),
-            summary,
-            label[for],
-            select:not(:disabled),
-            input[type='checkbox']:not(:disabled),
-            input[type='radio']:not(:disabled),
-            input[type='file']:not(:disabled)
-        ) {
+        button:not(:disabled),
+        [role='button']:not([aria-disabled='true']),
+        [role='menuitem']:not([data-disabled]),
+        [role='menuitemcheckbox']:not([data-disabled]),
+        [role='menuitemradio']:not([data-disabled]),
+        [role='option']:not([data-disabled]),
+        [role='tab']:not([data-disabled]),
+        [role='switch']:not(:disabled),
+        [role='checkbox']:not(:disabled),
+        [role='radio']:not(:disabled),
+        [role='combobox']:not(:disabled),
+        summary,
+        label[for],
+        select:not(:disabled),
+        input[type='checkbox']:not(:disabled),
+        input[type='radio']:not(:disabled),
+        input[type='file']:not(:disabled)
+    ) {
         cursor: pointer;
     }
 }
@@ -374,7 +405,10 @@
    actions), shared by its header and its rows so they line up. The actions column has a
    fixed width: a row that offers Reconnect must not shift the columns of the others. */
 @utility channel-list-columns {
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) 13rem;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(
+            0,
+            1fr
+        ) minmax(0, 1.6fr) 13rem;
 }
 
 /* A row of a filter or group menu: tall enough to tap in a bottom sheet, menu sized from sm up. */
@@ -509,19 +543,31 @@
         animation-fill-mode: forwards;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='top'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='top'] {
         animation-name: motion-slide-from-top, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='bottom'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='bottom'] {
         animation-name: motion-slide-from-bottom, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='left'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='left'] {
         animation-name: motion-slide-from-left, motion-fade-in;
     }
 
-    .motion-overlay:is([data-state='open'], [data-state='delayed-open'])[data-side='right'] {
+    .motion-overlay:is(
+            [data-state='open'],
+            [data-state='delayed-open']
+        )[data-side='right'] {
         animation-name: motion-slide-from-right, motion-fade-in;
     }
 

@@ -237,7 +237,7 @@ test('reordering a queue holding a reel with a cover, on a channel without the c
     expect($post->fresh()->scheduled_at->equalTo($first->scheduled_at->copy()->addHour()))->toBeTrue();
 });
 
-/** A Facebook Reel draft whose video has a cover image, on a channel connected before TryPost asked for the cover scopes. */
+/** A Facebook Reel draft whose video has a cover image, on a channel connected before GarvIQ asked for the cover scopes. */
 function reelWithCoverOnChannelWithoutCoverScopes(): Post
 {
     $post = pollParityPost(ContentType::FacebookReel);

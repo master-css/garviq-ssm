@@ -96,7 +96,7 @@ test('linkedin escapes every character little reserves, keeping hashtags', funct
     'a typed mention stays text' => ['@[Bill Gates](urn:li:person:123)', '\@\[Bill Gates\]\(urn:li:person:123\)'],
     'a typed hashtag template stays text' => ['{hashtag|#|spam}', '\{hashtag\|\#\|spam\}'],
     'an email and a handle' => ['Write to hi@trypost.it or @trypost', 'Write to hi\@trypost.it or \@trypost'],
-    'a heart' => ['I <3 TryPost', 'I \<3 TryPost'],
+    'a heart' => ['I <3 GarvIQ', 'I \<3 GarvIQ'],
     'html entities' => ['Tom &amp; Jerry &lt;3', 'Tom & Jerry \<3'],
     'characters that are not reserved' => ['Plain! Is it? Yes: 100% & $5 + tax = "ok"; ^ ` , . - \'', 'Plain! Is it? Yes: 100% & $5 + tax = "ok"; ^ ` , . - \''],
     'unicode text' => ['Olá, ação! 日本語 Привет مرحبا 🚀🎉', 'Olá, ação! 日本語 Привет مرحبا 🚀🎉'],

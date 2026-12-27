@@ -18,7 +18,7 @@ use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
 
 /**
- * Waits until Facebook has processed a Reel TryPost published, then hands its
+ * Waits until Facebook has processed a Reel GarvIQ published, then hands its
  * cover to `ApplyFacebookReelCover`: a Reel takes a cover only once it is up
  * (`/{video-id}/thumbnails`). The Reel is already live: a Reel Facebook could
  * not process, or a channel without the cover's permission, leaves a warning

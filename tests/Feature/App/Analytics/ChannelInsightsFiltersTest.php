@@ -126,7 +126,7 @@ test('a label narrows the totals, the comparison period and the post list', func
             ->etc());
 });
 
-test('untagged counts posts without labels and publications made outside TryPost', function () {
+test('untagged counts posts without labels and publications made outside GarvIQ', function () {
     $this->actingAs($this->user)
         ->get(filteredInsightsUrl($this->instagram, ['untagged' => '1']))
         ->assertOk()
@@ -145,7 +145,7 @@ test('untagged counts posts without labels and publications made outside TryPost
             ->etc());
 });
 
-test('post types match TryPost posts by their content type and imported ones by their publication type', function (string $type, string $expected, int $posts, int $previous) {
+test('post types match GarvIQ posts by their content type and imported ones by their publication type', function (string $type, string $expected, int $posts, int $previous) {
     $this->actingAs($this->user)
         ->get(filteredInsightsUrl($this->instagram, ['types' => [$type]]))
         ->assertOk()

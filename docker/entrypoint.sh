@@ -131,10 +131,17 @@ fi
 if [ "${TARGET}" = "production" ]; then
     chown -R www-data:www-data storage bootstrap/cache
 else
-    # Dev: ensure UID-mapped user owns runtime dirs.
+    # Dev: ensure UID-mapped user owns runtime dirs. Also run the php-fpm pool
+    # as that user: on bind mounts (e.g. Docker Desktop on Windows) files
+    # created by www-data come back owned by the host user, so www-data could
+    # not write to them again (logs, upload chunks, media).
     APP_UID="${UID:-1000}"
     APP_GID="${GID:-1000}"
     chown -R "${APP_UID}:${APP_GID}" storage bootstrap/cache 2>/dev/null || true
+    FPM_USER="$(getent passwd "${APP_UID}" | cut -d: -f1 || true)"
+    if [ -n "${FPM_USER}" ] && [ -f /usr/local/etc/php-fpm.d/www.conf ]; then
+        sed -i "s/^user = .*/user = ${FPM_USER}/" /usr/local/etc/php-fpm.d/www.conf
+    fi
 fi
 
 echo "[entrypoint] ready — handing off to supervisord"

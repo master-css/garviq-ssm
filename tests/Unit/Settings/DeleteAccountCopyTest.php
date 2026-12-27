@@ -35,23 +35,23 @@ $accountDeleteInvitedMemberMarkers = [
  * @var array<string, string>
  */
 $workspaceDeleteConditionalMemberMarkers = [
-    'en' => 'without another TryPost workspace',
-    'uk' => 'без іншого workspace у TryPost',
-    'pt-BR' => 'sem outro workspace no TryPost',
-    'es' => 'sin otro workspace en TryPost',
-    'fr' => 'sans autre workspace TryPost',
-    'de' => 'ohne anderen TryPost-Workspace',
-    'it' => 'senza un altro workspace TryPost',
-    'nl' => 'zonder andere TryPost-workspace',
-    'pl' => 'bez innego workspace w TryPost',
-    'el' => 'χωρίς άλλο workspace στο TryPost',
-    'ja' => '別のTryPostワークスペースがない',
-    'ko' => '다른 TryPost 워크스페이스가 없는',
-    'zh' => '没有其他 TryPost 工作区',
-    'ru' => 'без другого workspace в TryPost',
-    'tr' => 'Başka bir TryPost workspace',
-    'ar' => 'مساحة عمل أخرى في TryPost',
-    'id' => 'tanpa workspace TryPost lain',
+    'en' => 'without another GarvIQ workspace',
+    'uk' => 'без іншого workspace у GarvIQ',
+    'pt-BR' => 'sem outro workspace no GarvIQ',
+    'es' => 'sin otro workspace en GarvIQ',
+    'fr' => 'sans autre workspace GarvIQ',
+    'de' => 'ohne anderen GarvIQ-Workspace',
+    'it' => 'senza un altro workspace GarvIQ',
+    'nl' => 'zonder andere GarvIQ-workspace',
+    'pl' => 'bez innego workspace w GarvIQ',
+    'el' => 'χωρίς άλλο workspace στο GarvIQ',
+    'ja' => '別のGarvIQワークスペースがない',
+    'ko' => '다른 GarvIQ 워크스페이스가 없는',
+    'zh' => '没有其他 GarvIQ 工作区',
+    'ru' => 'без другого workspace в GarvIQ',
+    'tr' => 'Başka bir GarvIQ workspace',
+    'ar' => 'مساحة عمل أخرى في GarvIQ',
+    'id' => 'tanpa workspace GarvIQ lain',
 ];
 
 test('workspace delete members warning describes conditional permanent deletion', function () {
@@ -59,7 +59,7 @@ test('workspace delete members warning describes conditional permanent deletion'
 
     expect($warning)
         ->toContain('lose access')
-        ->toContain('without another TryPost workspace')
+        ->toContain('without another GarvIQ workspace')
         ->toContain('permanently deleted')
         ->not->toContain('personal account');
 });

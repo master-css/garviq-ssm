@@ -27,7 +27,7 @@ abstract class AbstractPublicationMetricsCollector extends AbstractApiPublicatio
     abstract public function collect(AnalyticsPublication $publication, CarbonImmutable $date): PublicationMetricObservation;
 
     /**
-     * The network ids of the thread replies TryPost published with a poll,
+     * The network ids of the thread replies GarvIQ published with a poll,
      * keyed by reply position, so their votes come in the same read as the
      * post's (X and Mastodon).
      *

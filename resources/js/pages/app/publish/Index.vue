@@ -6,12 +6,7 @@ import {
     router,
     usePage,
 } from '@inertiajs/vue3';
-import {
-    IconFileText,
-    IconLayoutGrid,
-    IconPlus,
-    IconUsers,
-} from '@tabler/icons-vue';
+import { IconFileText, IconLayoutGrid, IconPlus } from '@tabler/icons-vue';
 import { trans } from 'laravel-vue-i18n';
 import {
     computed,
@@ -36,7 +31,6 @@ import {
 import AppHeaderActions from '@/components/app/AppHeaderActions.vue';
 import EmptyState from '@/components/app/EmptyState.vue';
 import LabelFilter from '@/components/app/labels/LabelFilter.vue';
-import InviteMemberDialog from '@/components/app/members/InviteMemberDialog.vue';
 import PostComposerDialog from '@/components/app/posts/composer/PostComposerDialog.vue';
 import PostChannelFilter from '@/components/app/posts/PostChannelFilter.vue';
 import ScheduleViewSwitch from '@/components/app/posts/ScheduleViewSwitch.vue';
@@ -129,8 +123,7 @@ const NO_TIME = 'no-time';
 
 const props = defineProps<Props>();
 const page = usePage();
-const { canManageAccounts, canManageTeam, canPublishDirectly } =
-    useWorkspaceAbilities();
+const { canManageAccounts, canPublishDirectly } = useWorkspaceAbilities();
 
 const {
     timezone,
@@ -572,11 +565,6 @@ const hasChannels = computed(
 );
 
 const { open: openConnectDialog } = useConnectChannelDialog();
-const inviteMemberDialogOpen = ref(false);
-
-const openInviteMemberDialog = (): void => {
-    inviteMemberDialogOpen.value = true;
-};
 
 const publishingPosts = computed<PostCard[]>(() =>
     props.tab === 'queue' ? (props.queue?.publishing ?? []) : [],
@@ -960,15 +948,6 @@ const submitComposition = (
                             <IconPlus class="size-4" />
                             {{ $t('channels.connect') }}
                         </Button>
-                        <Button
-                            v-if="canManageTeam"
-                            variant="outline"
-                            data-testid="publish-welcome-invite"
-                            @click="openInviteMemberDialog"
-                        >
-                            <IconUsers class="size-4" />
-                            {{ $t('posts.publish.welcome.invite') }}
-                        </Button>
                     </div>
                 </template>
             </EmptyState>
@@ -1132,10 +1111,6 @@ const submitComposition = (
             :key="openPostDetails.id"
             :post="openPostDetails"
             :timezone="timezone"
-        />
-        <InviteMemberDialog
-            v-if="canManageTeam"
-            v-model:open="inviteMemberDialogOpen"
         />
     </AppLayout>
 

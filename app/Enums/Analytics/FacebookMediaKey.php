@@ -6,7 +6,7 @@ namespace App\Enums\Analytics;
 
 /**
  * The `provider_metadata` keys under which Facebook discovery stores the video
- * or photo a Page post carries, which TryPost may have saved as the post's id.
+ * or photo a Page post carries, which GarvIQ may have saved as the post's id.
  */
 enum FacebookMediaKey: string
 {
